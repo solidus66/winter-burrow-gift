@@ -107,7 +107,7 @@ function Tracks({ id }: { id: string }) {
 }
 
 function Wish({ id }: { id: string }) {
-  const snow = id + '-snow', glow = id + '-glow', blur = id + '-blur';
+  const glow = id + '-glow', blur = id + '-blur';
   return (
     <>
       <g className="activity-art-room">
@@ -129,7 +129,7 @@ function Wish({ id }: { id: string }) {
         </g>
       </g>
       <g className="activity-art-dust">{[[400,90],[515,145],[360,235],[550,70],[810,105]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="2.5" fill="#f3dcae" opacity=".6"/>)}</g>
-      <Ground snow={snow}/>
+      <g className="activity-art-floor"><path d="M0 355Q220 320 450 355T900 350V520H0Z" fill="#765641"/><path d="M0 365Q220 330 450 365T900 360" fill="none" stroke="#b18a69" strokeOpacity=".55" strokeWidth="6"/><path d="M0 420H900M0 470H900" stroke="#3d302a" strokeOpacity=".28" strokeWidth="3"/><ellipse cx="455" cy="360" rx="260" ry="70" fill={`url(#${glow})`} opacity=".14" filter={`url(#${blur})`}/></g>
     </>
   );
 }
