@@ -1,0 +1,543 @@
+/* Clearer Steam guide numbering and a complete, snow-capped cabin roof. */
+.steam-step-copy {
+  padding-left: 78px;
+}
+.steam-step-number {
+  top: -8px;
+  left: 0;
+  color: rgba(235, 197, 132, .9);
+  font: italic 46px/.95 var(--serif);
+  letter-spacing: -.06em;
+  text-shadow: 0 3px 18px rgba(228, 182, 111, .14);
+}
+.steam-step-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.arrival-exterior-cabin .cabin-roof {
+  top: 0;
+  height: 49%;
+  background:
+    linear-gradient(165deg, rgba(235, 239, 226, .98) 0 5%, transparent 5.5%),
+    linear-gradient(155deg, #71878a 0%, #344a50 30%, #24373e 72%, #1a2b32 100%);
+  clip-path: polygon(50% 0, 100% 78%, 94% 84%, 6% 84%, 0 78%);
+}
+.arrival-exterior-cabin .cabin-roof::after {
+  left: 5%;
+  top: 71%;
+  width: 90%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(232, 238, 226, .92);
+  filter: blur(.5px);
+}
+.arrival-exterior-cabin .cabin-wall {
+  top: 35%;
+  height: 65%;
+  border-top: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(22, 27, 25, .22) 24px 26px),
+    linear-gradient(110deg, #8b6a4e 0%, #644a38 54%, #49382f 100%);
+}
+.arrival-exterior-cabin .cabin-window {
+  top: 20%;
+  height: 34%;
+  border-width: 5px;
+  box-shadow: 0 0 28px rgba(236, 178, 101, .9), inset 0 0 16px rgba(255, 242, 197, .8);
+}
+.arrival-exterior-cabin .cabin-door {
+  height: 52%;
+  border-radius: 42% 42% 0 0;
+}
+.arrival-exterior-cabin .cabin-foundation {
+  height: 7%;
+  background: linear-gradient(180deg, #e1e8df, #9fb3b0);
+}
+
+@media (max-width: 800px) {
+  .steam-step-copy {
+    padding-left: 68px;
+  }
+  .steam-step-number {
+    top: -5px;
+    font-size: 42px;
+  }
+  .steam-step-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 420px) {
+  .steam-step-copy {
+    padding-left: 62px;
+  }
+  .steam-step-number {
+    font-size: 38px;
+  }
+}
+
+
+.arrival-exterior-cabin .cabin-chimney {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 21%;
+  width: 10%;
+  height: 34%;
+  border: 1px solid rgba(220, 226, 214, .18);
+  background: linear-gradient(90deg, #35464a, #59696a 48%, #293a40);
+  box-shadow: inset 4px 0 6px rgba(0,0,0,.2), 3px 4px 8px rgba(0,0,0,.2);
+}
+.arrival-exterior-cabin .cabin-chimney::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -12%;
+  width: 124%;
+  height: 7px;
+  border-radius: 2px;
+  background: #dce4da;
+  box-shadow: 0 2px 4px rgba(0,0,0,.2);
+}
+
+
+/* One canonical cabin illustration is reused in every outdoor scene. */
+.cabin-illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cabin-scene > .cabin-illustration {
+  position: absolute;
+  inset: 0;
+}
+.epilogue-workshop > .epilogue-cabin-art {
+  position: absolute;
+  inset: 0;
+}
+.cabin-illustration-chimney {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.steam-step-copy { padding-left: 94px; }
+.steam-step-number {
+  top: -13px;
+  font-size: 64px;
+  line-height: .9;
+  color: rgba(235, 197, 132, .96);
+  text-shadow: 0 4px 22px rgba(228, 182, 111, .2);
+}
+.steam-step-icon { width: 44px; height: 44px; }
+@media (max-width: 800px) {
+  .steam-step-copy { padding-left: 78px; }
+  .steam-step-number { top: -8px; font-size: 54px; }
+  .steam-step-icon { width: 40px; height: 40px; }
+}
+@media (max-width: 420px) {
+  .steam-step-copy { padding-left: 70px; }
+  .steam-step-number { font-size: 48px; }
+}
+
+
+/* Visible chimney smoke: keep the wisps inside the SVG viewBox and give them a defined silhouette. */
+.cabin-smoke {
+  overflow: visible;
+}
+.cabin-smoke-puff {
+  opacity: 0;
+  stroke-width: 5.5;
+  filter: none;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cabin-smoke-rise 4.2s ease-out infinite;
+}
+.cabin-smoke-puff--two { animation-delay: -1.4s; }
+.cabin-smoke-puff--three { animation-delay: -2.8s; }
+@keyframes cabin-smoke-rise {
+  0% { opacity: 0; transform: translate3d(-2px, 8px, 0) scale(.72); }
+  18% { opacity: .78; }
+  72% { opacity: .38; }
+  100% { opacity: 0; transform: translate3d(9px, -31px, 0) scale(1.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabin-smoke-puff {
+    animation: none;
+    opacity: .45;
+    transform: none;
+  }
+}
+
+
+/* Unified navigation buttons for the journey and Steam guide. */
+.story-next,
+.chapter-next,
+.arrival-exterior-copy .arrival-open,
+.steam-guide-next {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 21px;
+  border: 1px solid rgba(228, 182, 111, .48);
+  border-radius: 999px;
+  color: #f2eadb;
+  background: linear-gradient(135deg, rgba(228, 182, 111, .19), rgba(92, 75, 55, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 242, 214, .12), 0 8px 24px rgba(4, 12, 16, .2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font: 600 14px/1.2 var(--sans);
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+
+.story-next { margin-top: 30px; }
+.chapter-next { margin-top: 22px; }
+.arrival-exterior-copy .arrival-open { margin-top: 18px; }
+.steam-guide-next { margin: 28px auto 0; }
+
+.story-next svg,
+.chapter-next svg,
+.arrival-exterior-copy .arrival-open svg,
+.steam-guide-next span {
+  flex: 0 0 auto;
+  color: #e4b66f;
+  transition: transform .22s ease;
+}
+
+.steam-guide-next span {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  font-size: 19px;
+}
+
+.story-next:hover,
+.chapter-next:hover,
+.arrival-exterior-copy .arrival-open:hover,
+.steam-guide-next:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 211, 157, .82);
+  color: #fff7e9;
+  background: linear-gradient(135deg, rgba(228, 182, 111, .28), rgba(105, 83, 57, .3));
+  box-shadow: inset 0 1px 0 rgba(255, 242, 214, .18), 0 12px 30px rgba(4, 12, 16, .28), 0 0 22px rgba(228, 182, 111, .08);
+}
+
+.story-next:hover svg,
+.chapter-next:hover svg,
+.arrival-exterior-copy .arrival-open:hover svg,
+.steam-guide-next:hover span {
+  transform: translateY(2px);
+}
+
+.story-next:focus-visible,
+.chapter-next:focus-visible,
+.arrival-exterior-copy .arrival-open:focus-visible,
+.steam-guide-next:focus-visible,
+.steam-download:focus-visible {
+  outline: 2px solid #f0cb8b;
+  outline-offset: 4px;
+}
+
+.chapter-skip {
+  color: rgba(207, 218, 215, .68);
+  text-decoration-color: rgba(207, 218, 215, .3);
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.chapter-skip:hover {
+  color: #e9e1d2;
+  text-decoration-color: rgba(228, 182, 111, .65);
+}
+
+/* The download action is secondary to the guide's section-to-section navigation. */
+.steam-download {
+  min-height: 42px;
+  padding: 11px 16px;
+  border-color: rgba(169, 187, 194, .3);
+  background: rgba(169, 187, 194, .08);
+  font-size: 13px;
+  transition: border-color .22s ease, background .22s ease, transform .22s ease;
+}
+.steam-download:hover {
+  transform: translateY(-1px);
+  border-color: rgba(228, 182, 111, .58);
+  background: rgba(228, 182, 111, .13);
+}
+
+@media (max-width: 700px) {
+  .story-next,
+  .chapter-next,
+  .arrival-exterior-copy .arrival-open,
+  .steam-guide-next {
+    min-height: 46px;
+    padding: 11px 17px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .story-next { margin-top: 18px; }
+  .chapter-next { margin-top: 19px; }
+  .arrival-exterior-copy .arrival-open { margin-top: 17px; }
+  .steam-guide-next { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-next,
+  .chapter-next,
+  .arrival-exterior-copy .arrival-open,
+  .steam-guide-next,
+  .steam-download,
+  .chapter-skip {
+    transition: none;
+  }
+}
+
+
+/* Give the hanging lantern a physical setting: a tall snow-dusted fir at the edge of the scene. */
+.story-lantern-tree {
+  position: absolute;
+  z-index: 3;
+  top: -9%;
+  right: -5%;
+  width: min(43vw, 650px);
+  height: 118%;
+  pointer-events: none;
+  filter: drop-shadow(-18px 12px 20px rgba(3, 12, 16, .34));
+}
+.story-lantern-tree::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, #314a46 0%, #203a37 42%, #142b2e 78%, #102329 100%);
+  clip-path: polygon(76% 0, 84% 10%, 80% 10%, 94% 24%, 87% 23%, 100% 39%, 90% 38%, 98% 52%, 86% 51%, 100% 69%, 83% 67%, 95% 85%, 73% 82%, 83% 100%, 0 100%, 14% 83%, 2% 84%, 18% 66%, 7% 67%, 24% 49%, 13% 50%, 31% 32%, 21% 33%, 43% 13%, 39% 13%);
+}
+.story-lantern-tree-snow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(222, 231, 220, .78), rgba(185, 204, 199, .16) 58%, transparent 76%);
+  clip-path: polygon(76% 0, 84% 10%, 80% 10%, 94% 24%, 87% 23%, 100% 39%, 90% 38%, 98% 52%, 86% 51%, 100% 69%, 83% 67%, 95% 85%, 73% 82%, 83% 100%, 0 100%, 14% 83%, 2% 84%, 18% 66%, 7% 67%, 24% 49%, 13% 50%, 31% 32%, 21% 33%, 43% 13%, 39% 13%);
+  opacity: .48;
+  transform: translate(-2.5%, -1%);
+}
+.story-lantern-tree::after {
+  content: "";
+  position: absolute;
+  left: 43%;
+  bottom: -1%;
+  width: 14%;
+  height: 27%;
+  background: linear-gradient(90deg, #382f29, #6b5945 48%, #302c28);
+  clip-path: polygon(35% 0, 68% 0, 100% 100%, 0 100%);
+  opacity: .8;
+}
+.story-lantern-hanging { z-index: 4; }
+@media (max-width: 700px) {
+  .story-lantern-tree {
+    right: -20%;
+    top: 2%;
+    width: 66vw;
+    height: 103%;
+    opacity: .88;
+  }
+}
+@media (max-width: 420px) {
+  .story-lantern-tree {
+    right: -28%;
+    width: 72vw;
+  }
+}
+
+
+/* Continuous snowy terrain and a readable trail, kept behind the cabin and foreground objects. */
+.story-ground {
+  position: absolute;
+  z-index: 0;
+  left: -8%;
+  right: -8%;
+  bottom: -2%;
+  height: 34%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 48% 0%, rgba(226, 235, 226, .78), transparent 43%),
+    linear-gradient(180deg, rgba(196, 213, 209, .28), rgba(151, 177, 180, .2) 28%, rgba(110, 139, 148, .1) 68%, rgba(13, 27, 35, .08));
+  clip-path: polygon(0 26%, 13% 17%, 27% 23%, 42% 10%, 57% 19%, 73% 8%, 87% 20%, 100% 12%, 100% 100%, 0 100%);
+}
+.story-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(231, 238, 228, .8) 18%, rgba(231, 238, 228, .36) 72%, transparent);
+  filter: blur(3px);
+}
+.story-path {
+  z-index: 2;
+  left: 43%;
+  bottom: -30%;
+  width: 34%;
+  height: 88%;
+  background: linear-gradient(180deg, rgba(230, 235, 224, .3), rgba(206, 220, 213, .22) 42%, rgba(189, 208, 207, .08) 76%, transparent);
+  filter: blur(5px);
+}
+.story-footprints { z-index: 3; }
+
+.arrival-exterior-ground {
+  position: absolute;
+  z-index: 1;
+  left: -8%;
+  right: -8%;
+  bottom: -2%;
+  height: 39%;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 72% 5%, rgba(236, 239, 225, .86), transparent 37%),
+    linear-gradient(180deg, rgba(208, 222, 216, .92), rgba(174, 197, 197, .92) 36%, rgba(125, 153, 160, .72) 100%);
+  clip-path: polygon(0 28%, 12% 18%, 25% 24%, 39% 12%, 54% 20%, 69% 9%, 84% 21%, 100% 13%, 100% 100%, 0 100%);
+}
+.arrival-exterior-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: linear-gradient(90deg, transparent, rgba(246, 246, 232, .92) 20%, rgba(246, 246, 232, .55) 78%, transparent);
+  filter: blur(5px);
+}
+.arrival-ground-trail {
+  position: absolute;
+  left: 54%;
+  bottom: -20%;
+  width: 29%;
+  height: 108%;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  transform: rotate(12deg);
+  background: linear-gradient(180deg, rgba(240, 240, 225, .9), rgba(224, 231, 220, .78) 42%, rgba(202, 217, 213, .52) 100%);
+  box-shadow: inset 0 12px 18px rgba(255,255,245,.18), 0 0 24px rgba(230,238,227,.14);
+}
+.arrival-exterior-distant { z-index: 0; }
+.arrival-exterior-ground { z-index: 1; }
+.arrival-exterior-cabin { z-index: 2; }
+.arrival-exterior-foreground { z-index: 3; }
+.arrival-exterior .snowfall--near { z-index: 1; }
+@media (max-width: 700px) {
+  .story-ground { height: 29%; }
+  .arrival-exterior-ground { height: 34%; }
+  .arrival-ground-trail {
+    left: 45%;
+    width: 43%;
+    height: 105%;
+    bottom: -18%;
+    transform: rotate(15deg);
+  }
+}
+
+
+/* Place the fir to the left of the lantern branch and keep the trail open. */
+.story-lantern-tree {
+  z-index: 1;
+  left: 1%;
+  right: auto;
+  top: -9%;
+  width: clamp(560px, 52vw, 980px);
+  height: 118%;
+}
+.story-path {
+  z-index: 2;
+  left: 47%;
+  bottom: -28%;
+  width: 31%;
+  height: 94%;
+  transform: rotate(10deg);
+  background: linear-gradient(
+    180deg,
+    rgba(237, 241, 226, .52) 0%,
+    rgba(216, 228, 218, .38) 38%,
+    rgba(191, 211, 209, .2) 75%,
+    transparent 100%
+  );
+  filter: blur(3px);
+  box-shadow: 0 0 26px rgba(220, 228, 216, .16);
+}
+.story-footprints { z-index: 3; }
+.story-lantern-hanging { z-index: 4; }
+
+@media (max-width: 700px) {
+  .story-lantern-tree {
+    left: -16%;
+    right: auto;
+    top: 2%;
+    width: 78vw;
+    height: 103%;
+    opacity: .92;
+  }
+  .story-path {
+    left: 44%;
+    width: 42%;
+    bottom: -25%;
+    height: 88%;
+  }
+}
+@media (max-width: 420px) {
+  .story-lantern-tree {
+    left: -22%;
+    width: 86vw;
+  }
+  .story-path {
+    left: 42%;
+    width: 46%;
+  }
+}
+
+/* Snow banks sit behind the workshop illustration instead of washing over its walls. */
+.epilogue-snow { z-index: 0; }
+.epilogue-workshop { z-index: 2; }
+
+
+/* Nudge the desktop fir toward the lantern so the branch visibly grows from its crown. */
+@media (min-width: 701px) {
+  .story-lantern-tree { left: 9%; }
+}
+
+
+/* Center the Steam guide navigation action; keep the download link in its original inline layout. */
+.steam-guide .steam-guide-next {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gift-modal-content .gift-modal-continue {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* Steam guide screenshots are loaded automatically from src/assets/steam-photos. */
+.steam-shot-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: rgba(5, 13, 18, .72);
+}
+.steam-shot:has(.steam-shot-image)::before {
+  z-index: 1;
+  border-style: solid;
+  border-color: rgba(224, 237, 238, .12);
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .steam-shot { min-height: 0; }
+}
+
+
+/* A quiet footnote for the secret word in the Steam login step. */
+.steam-step .steam-secret-note { margin-top: 7px; color: rgba(228,182,111,.78); font-size: 11px; font-style: italic; line-height: 1.65; }
