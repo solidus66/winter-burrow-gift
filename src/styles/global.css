@@ -3405,3 +3405,31 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
     transform: rotate(15deg);
   }
 }
+
+
+/* Final scene corrections: anchor the fir to the lantern and keep the cabin above the snow banks. */
+.story-lantern-tree {
+  left: 45%;
+  right: auto;
+  width: min(50vw, 700px);
+}
+@media (max-width: 700px) {
+  .story-lantern-tree {
+    left: 39%;
+    right: auto;
+    width: 74vw;
+    top: 0;
+    height: 106%;
+  }
+}
+@media (max-width: 420px) {
+  .story-lantern-tree {
+    left: 36%;
+    right: auto;
+    width: 78vw;
+  }
+}
+
+/* Snow banks sit behind the workshop illustration instead of washing over its walls. */
+.epilogue-snow { z-index: 0; }
+.epilogue-workshop { z-index: 2; }
