@@ -907,3 +907,55 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 .traveller { z-index: 6; }
 .snow-drift { z-index: 7; }
 .snowfall { z-index: 8; }
+
+
+/* Mobile chapter card: keep the complete glass panel inside the sticky viewport. */
+@media (max-width: 700px) {
+  .story-sticky {
+    height: 100svh;
+    min-height: 0;
+  }
+
+  .story-glass {
+    top: 50%;
+    left: 20px;
+    width: calc(100% - 40px);
+    max-height: calc(100svh - 40px);
+    padding: 24px 22px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateY(-50%);
+  }
+
+  .story-glass h2 {
+    margin: 16px 0 12px;
+    font-size: clamp(44px, 12vw, 58px);
+    line-height: .92;
+  }
+
+  .story-glass p {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .story-next { margin-top: 18px; }
+  .story-side-note { display: none; }
+}
+
+@media (max-width: 390px) {
+  .story-glass {
+    left: 16px;
+    width: calc(100% - 32px);
+    padding: 21px 19px;
+  }
+
+  .story-mark {
+    gap: 8px;
+    letter-spacing: .1em;
+  }
+
+  .story-glass h2 {
+    font-size: clamp(42px, 11.5vw, 52px);
+  }
+}
