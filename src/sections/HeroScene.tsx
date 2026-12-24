@@ -3,6 +3,7 @@ import { ArrowDown, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ForestLayers from '../components/ForestLayers';
+import CabinIllustration from '../components/CabinIllustration';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,18 +40,8 @@ export default function HeroScene() {
         <div className="moon-halo" aria-hidden="true"><span /></div>
         <div className="parallax-layer hero-forest-distant" ref={distant}><ForestLayers layer="distant" /></div>
         <div className="snowy-ridge" aria-hidden="true" />
-        <div className="cabin-scene" ref={cabin} aria-hidden="true">
-          <div className="cabin-smoke"><i /><i /><i /></div>
-          <div className="cabin-roof" />
-          <div className="cabin-wall">
-            <span className="cabin-window cabin-window--left" />
-            <span className="cabin-door"><i /></span>
-            <span className="cabin-window cabin-window--right" />
-          </div>
-          <div className="cabin-foundation" />
-          <div className="cabin-light" />
-        </div>
-        <div className="parallax-layer hero-forest-middle" ref={middle}><ForestLayers layer="middle" /></div>
+        <div className="cabin-scene" ref={cabin} aria-hidden="true"><CabinIllustration className="cabin-illustration" /></div>
+        <div className="parallax-layer hero-forest-middle ref={middle}><ForestLayers layer="middle" /></div>
         <div className="snow-path" aria-hidden="true" />
         <div className="traveller" aria-hidden="true">
           <div className="mouse-character">

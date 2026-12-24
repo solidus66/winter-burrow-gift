@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Sparkles } from 'lucide-react';
+import CabinIllustration from '../components/CabinIllustration';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -29,18 +30,8 @@ export default function EpilogueSection() {
     <section className="epilogue-section" id="epilogue" ref={scene} aria-labelledby="epilogue-title">
       <div className="epilogue-sky" aria-hidden="true" />
       <div className="epilogue-snow epilogue-snow--back" aria-hidden="true" />
-      <div className="epilogue-workshop" aria-hidden="true">
-        <div className="epilogue-smoke"><i /><i /><i /></div>
-        <div className="epilogue-roof" />
-        <div className="epilogue-house">
-          <span /><span /><span />
-        </div>
-        <div className="epilogue-window epilogue-window--left" />
-        <div className="epilogue-window epilogue-window--right" />
-        <div className="epilogue-door" />
-        <div className="epilogue-workshop-glow" />
-      </div>
-      <div className="epilogue-snow epilogue-snow--front" aria-hidden="true" />
+      <div className="epilogue-workshop" aria-hidden="true"><CabinIllustration className="cabin-illustration epilogue-cabin-art" /></div>
+      <div className="epilogue-snow epilogue-snow--front aria-hidden="true" />
       <div className="epilogue-note" ref={note}>
         <div className="epilogue-kicker"><Sparkles size={15} /> Послание из мастерской</div>
         <h2 id="epilogue-title">Где-то за холмами<br /><em>ещё горит свет</em></h2>

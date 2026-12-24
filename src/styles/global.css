@@ -3072,3 +3072,42 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   background: #dce4da;
   box-shadow: 0 2px 4px rgba(0,0,0,.2);
 }
+
+
+/* One canonical cabin illustration is reused in every outdoor scene. */
+.cabin-illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cabin-scene > .cabin-illustration {
+  position: absolute;
+  inset: 0;
+}
+.epilogue-workshop > .epilogue-cabin-art {
+  position: absolute;
+  inset: 0;
+}
+.cabin-illustration-chimney {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.steam-step-copy { padding-left: 94px; }
+.steam-step-number {
+  top: -13px;
+  font-size: 64px;
+  line-height: .9;
+  color: rgba(235, 197, 132, .96);
+  text-shadow: 0 4px 22px rgba(228, 182, 111, .2);
+}
+.steam-step-icon { width: 44px; height: 44px; }
+@media (max-width: 800px) {
+  .steam-step-copy { padding-left: 78px; }
+  .steam-step-number { top: -8px; font-size: 54px; }
+  .steam-step-icon { width: 40px; height: 40px; }
+}
+@media (max-width: 420px) {
+  .steam-step-copy { padding-left: 70px; }
+  .steam-step-number { font-size: 48px; }
+}

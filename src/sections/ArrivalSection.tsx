@@ -4,6 +4,7 @@ import { ArrowDown, Gift, Sparkles, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ForestLayers from '../components/ForestLayers';
+import CabinIllustration from '../components/CabinIllustration';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -98,19 +99,8 @@ export default function ArrivalSection() {
         <div className="arrival-exterior-backdrop" aria-hidden="true" />
         <div className="arrival-exterior-moon" aria-hidden="true" />
         <div className="parallax-layer arrival-exterior-distant" ref={distant}><ForestLayers layer="distant" /></div>
-        <div className="arrival-exterior-cabin cabin-scene" aria-hidden="true">
-          <div className="cabin-chimney" />
-          <div className="cabin-smoke"><i /><i /><i /></div>
-          <div className="cabin-roof" />
-          <div className="cabin-wall">
-            <span className="cabin-window cabin-window--left" />
-            <span className="cabin-door"><i /></span>
-            <span className="cabin-window cabin-window--right" />
-          </div>
-          <div className="cabin-foundation" />
-          <div className="cabin-light" />
-        </div>
-        <div className="arrival-exterior-foreground" ref={foreground}><ForestLayers layer="foreground" /></div>
+        <div className="arrival-exterior-cabin cabin-scene" aria-hidden="true"><CabinIllustration className="cabin-illustration" /></div>
+        <div className="arrival-exterior-foreground ref={foreground}><ForestLayers layer="foreground" /></div>
         <div className="snowfall snowfall--near" aria-hidden="true" />
         <div className="arrival-exterior-copy">
           <div className="arrival-kicker"><Sparkles size={14} /> Конец тропинки</div>
