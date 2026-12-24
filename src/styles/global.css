@@ -1763,3 +1763,126 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   .epilogue-note h2 { font-size:46px; }
   .epilogue-letter { font-size:14px; }
 }
+
+
+/* Layout corrections: keep the interior gift clear of the story panel. */
+.arrival-interior .interior-present {
+  left: 42%;
+  right: auto;
+  bottom: 13%;
+  z-index: 4;
+}
+
+/* The epilogue card must retain its CSS centering; GSAP animates opacity only. */
+.epilogue-note {
+  width: min(620px, 54vw);
+}
+
+@media (max-width: 800px) {
+  .arrival-interior {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 1080px;
+    padding: 52px 20px 330px;
+  }
+
+  .arrival-interior .interior-copy {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    margin: 8vh 0 0;
+  }
+
+  .arrival-interior .interior-present {
+    left: auto;
+    right: 16%;
+    bottom: 10%;
+    z-index: 4;
+  }
+
+  .epilogue-section {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: 64px 0 300px;
+  }
+
+  .epilogue-note {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 5;
+    width: calc(100% - 34px);
+    margin: 0 17px;
+    padding: 27px 23px;
+    transform: none;
+  }
+
+  .epilogue-note h2 {
+    font-size: clamp(44px, 8vw, 58px);
+    line-height: .94;
+  }
+
+  .epilogue-letter {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .epilogue-letter strong {
+    font-size: 23px;
+    line-height: 1.25;
+  }
+
+  .epilogue-workshop {
+    right: -3%;
+    bottom: 35px;
+    width: 230px;
+    height: 190px;
+  }
+}
+
+@media (max-width: 420px) {
+  .arrival-interior {
+    min-height: 1020px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .arrival-interior .interior-copy {
+    padding: 23px 19px;
+  }
+
+  .arrival-interior .interior-present {
+    right: 14%;
+    bottom: 9%;
+    width: 118px;
+    height: 106px;
+  }
+
+  .epilogue-note {
+    width: calc(100% - 30px);
+    margin-right: 15px;
+    margin-left: 15px;
+    padding: 23px 19px;
+  }
+
+  .epilogue-note h2 {
+    font-size: clamp(41px, 10.5vw, 48px);
+  }
+
+  .epilogue-letter {
+    font-size: 14px;
+  }
+
+  .epilogue-letter strong {
+    font-size: 21px;
+  }
+
+  .epilogue-workshop {
+    width: 205px;
+    height: 170px;
+  }
+}
