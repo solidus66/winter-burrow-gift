@@ -2008,3 +2008,102 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
     transform: translateY(-48px) rotateZ(-6deg);
   }
 }
+
+
+/* Mobile activity chapters: restore breathing room instead of forcing everything into one viewport. */
+@media (max-width: 800px) {
+  .journey-chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: stretch;
+    gap: 22px;
+    min-height: 0;
+    height: auto;
+    padding: 58px 24px 68px;
+  }
+
+  .chapter-art {
+    order: 0;
+    width: 100%;
+    height: clamp(170px, 30svh, 230px);
+    min-height: 170px;
+    max-height: 230px;
+  }
+
+  .chapter-copy {
+    order: 1;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .chapter-kicker {
+    gap: 8px;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: .06em;
+  }
+
+  .chapter-copy h2 {
+    margin: 13px 0 15px;
+    font-size: clamp(44px, 9vw, 58px);
+    line-height: .94;
+  }
+
+  .chapter-story {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .chapter-story p { margin: 0 0 11px; }
+
+  .light-game,.track-game,.wish-game {
+    margin-top: 20px;
+    padding: 17px 18px;
+  }
+
+  .chapter-game-heading {
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+
+  .chapter-game-heading strong { font-size: 15px; }
+  .light-game-field { gap: 9px; padding: 8px; }
+  .hidden-light { min-height: 54px; }
+  .track-choices { gap: 9px; }
+  .track-choice {
+    min-height: 86px;
+    gap: 8px;
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+  .track-choice svg { width: 23px; height: 23px; }
+  .track-choice-number { font-size: 10px; }
+  .game-feedback { margin-top: 10px; font-size: 13px; line-height: 1.5; }
+  .wish-note-form { gap: 11px; }
+  .wish-note-form label { font-size: 14px; }
+  .wish-note-form textarea { min-height: 96px; padding: 12px 14px; font-size: 15px; }
+  .wish-note-form button,.wish-confirmation button { padding: 11px 16px; font-size: 13px; }
+  .wish-confirmation strong { font-size: 25px; }
+  .chapter-next { margin-top: 19px; gap: 10px; font-size: 15px; }
+  .chapter-skip { display: inline-block; margin: 0 0 0 16px; font-size: 12px; }
+}
+
+@media (max-width: 520px) {
+  .journey-chapter { gap: 19px; padding: 48px 19px 58px; }
+  .chapter-art { height: 165px; min-height: 165px; max-height: 165px; }
+  .chapter-copy h2 { margin: 11px 0 13px; font-size: clamp(42px, 10vw, 50px); }
+  .chapter-story { font-size: 14px; line-height: 1.62; }
+  .chapter-story p { margin-bottom: 10px; }
+  .light-game,.track-game,.wish-game { margin-top: 17px; padding: 15px; }
+  .hidden-light { min-height: 49px; }
+  .track-choice { min-height: 78px; }
+  .chapter-next { margin-top: 17px; }
+  .chapter-skip { display: block; margin: 10px 0 0; }
+}
+
+@media (max-height: 740px) and (max-width: 800px) {
+  .journey-chapter { padding-top: 40px; padding-bottom: 48px; }
+  .chapter-art { height: 145px; min-height: 145px; }
+}
