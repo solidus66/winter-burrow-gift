@@ -35,7 +35,11 @@ export default function CabinIllustration({ className = '', style }: Props) {
       <g className="cabin-illustration-chimney">
         <path d="M66 -66V-112H94V-48" fill="#35464a" stroke="#a9b8ad" strokeWidth="3" />
         <path d="M60 -112H100V-105H60Z" fill="#dce4da" />
-        <path d="M80 -120C65 -132 89 -140 78 -151M92 -119C108 -132 89 -142 103 -153" fill="none" stroke="#d3ded9" strokeOpacity=".55" strokeWidth="5" strokeLinecap="round" />
+        <g className="cabin-smoke" fill="none" stroke="#dbe5e1" strokeWidth="4.5" strokeLinecap="round" filter="url(#cabin-blur)">
+          <path className="cabin-smoke-puff cabin-smoke-puff--one" d="M76 -116C60 -125 91 -132 77 -143C68 -151 82 -157 88 -164" />
+          <path className="cabin-smoke-puff cabin-smoke-puff--two" d="M88 -119C105 -128 78 -137 94 -147C103 -155 91 -161 86 -168" />
+          <path className="cabin-smoke-puff cabin-smoke-puff--three" d="M82 -117C70 -126 96 -134 84 -145C76 -153 91 -160 96 -168" />
+        </g>
       </g>
     </svg>
   );

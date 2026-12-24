@@ -3111,3 +3111,27 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   .steam-step-copy { padding-left: 70px; }
   .steam-step-number { font-size: 48px; }
 }
+
+
+/* Soft chimney smoke: three staggered wisps drift upward and dissolve. */
+.cabin-smoke-puff {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cabin-smoke-rise 4.2s ease-out infinite;
+}
+.cabin-smoke-puff--two { animation-delay: -1.4s; }
+.cabin-smoke-puff--three { animation-delay: -2.8s; }
+@keyframes cabin-smoke-rise {
+  0% { opacity: 0; transform: translate3d(-2px, 8px, 0) scale(.72); }
+  18% { opacity: .48; }
+  72% { opacity: .22; }
+  100% { opacity: 0; transform: translate3d(9px, -31px, 0) scale(1.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabin-smoke-puff {
+    animation: none;
+    opacity: .22;
+    transform: none;
+  }
+}
