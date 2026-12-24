@@ -140,9 +140,9 @@ function Tracks({ id }: { id: string }) {
       </g>
       <g className="activity-art-tracks">
         {trails.map((d, i) => (
-          <g key={i} className={i === 3 ? 'activity-trail-group activity-trail-group--hint' : 'activity-trail-group'}>
+          <g key={i} className={'activity-trail-group'}>
             <path d={d} className="activity-trail-bed"/>
-            <path d={d} className={i === 3 ? 'activity-trail activity-trail--hint' : 'activity-trail'}/>
+            <path d={d} className={'activity-trail'}/>
           </g>
         ))}
         {prints.map((route, routeIndex) => (
