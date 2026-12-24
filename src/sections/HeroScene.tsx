@@ -93,15 +93,15 @@ export default function HeroScene() {
 
         <div className="hero-content" ref={content}>
           <div className="eyebrow"><Sparkles size={14} strokeWidth={1.5} /> Маленькое зимнее приключение</div>
-          <h1>Там, где<br /><em>начинается</em><br />чудо</h1>
-          <p className="hero-description">В одном заснеженном лесу для тебя кое-что приготовили.</p>
+          <h1>Некоторые истории<br /><em>начинаются с тихого</em><br />зимнего вечера</h1>
+          <p className="hero-description">Говорят, стоит лишь свернуть с протоптанной тропинки, и привычный лес откроется совсем с другой стороны. За заснеженными елями может скрываться целый маленький мир, полный удивительных открытий.</p>
           <a className="frost-button" href="#story">
-            Заглянуть в историю <ArrowDown size={16} strokeWidth={1.6} />
+            Давай заглянем в эту историю <ArrowDown size={16} strokeWidth={1.6} />
           </a>
         </div>
 
         <div className="glass-note"><b /> В лесу сегодня тихо</div>
-        <div className="scene-caption">24 декабря · где-то среди елей</div>
+        <div className="scene-caption">Однажды в январе · в самой глубине елового леса</div>
       </div>
     </section>
   );
