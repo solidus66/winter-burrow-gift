@@ -99,6 +99,7 @@ export default function ArrivalSection() {
         <div className="arrival-exterior-moon" aria-hidden="true" />
         <div className="parallax-layer arrival-exterior-distant" ref={distant}><ForestLayers layer="distant" /></div>
         <div className="arrival-exterior-cabin cabin-scene" aria-hidden="true">
+          <div className="cabin-chimney" />
           <div className="cabin-smoke"><i /><i /><i /></div>
           <div className="cabin-roof" />
           <div className="cabin-wall">
