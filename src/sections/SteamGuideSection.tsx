@@ -51,7 +51,7 @@ export default function SteamGuideSection() {
           </article>
         </div>
         <div className="steam-guide-note"><CheckCircle2 size={17} /> Всё готово. Осталось устроиться поудобнее и отправиться в путь.</div>
-        <a className="steam-guide-next" href="#epilogue">Кажется, это ещё не всё <span>↓</span></a>
+        <a className="steam-guide-next" href="#epilogue">Отправиться дальше <span>↓</span></a>
       </div>
     </section>
   );
