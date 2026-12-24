@@ -826,3 +826,84 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 @media (prefers-reduced-motion: reduce) {
   .story-lantern-glow { animation: none; }
 }
+
+
+/* Readability and mobile scene composition refinements. */
+.eyebrow,
+.story-mark { font-size: 12px; }
+
+.hero-description,
+.story-glass p,
+.arrival-card p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.frost-button,
+.story-next { font-size: 15px; }
+
+.glass-note { font-size: 12px; }
+.arrival-kicker { font-size: 11px; }
+
+@media (max-width: 700px) {
+  .hero-description { max-width: 330px; font-size: 16px; line-height: 1.7; }
+  .frost-button { padding: 15px 20px; font-size: 15px; }
+  .eyebrow { font-size: 11px; }
+  .glass-note { font-size: 12px; }
+  .scene-caption { font-size: 18px; }
+
+  .cabin-scene {
+    right: 4%;
+    bottom: 9%;
+    width: 205px;
+    height: 165px;
+  }
+  .traveller {
+    left: 29%;
+    bottom: 8%;
+    transform: scale(.9);
+    transform-origin: center bottom;
+  }
+
+  .story-mark { font-size: 11px; }
+  .story-glass p,
+  .arrival-card p { font-size: 16px; line-height: 1.75; }
+  .story-next { font-size: 15px; }
+  .story-side-note { font-size: 20px; }
+  .story-scroll-hint { font-size: 11px; }
+  .arrival-kicker { font-size: 11px; }
+  .arrival-stamp { font-size: 25px; }
+}
+
+@media (max-width: 390px) {
+  .cabin-scene {
+    right: 2%;
+    bottom: 9%;
+    width: 185px;
+    height: 150px;
+  }
+  .traveller {
+    left: 25%;
+    bottom: 8%;
+    transform: scale(.86);
+    transform-origin: center bottom;
+  }
+  .hero-description { max-width: 290px; }
+}
+
+@media (max-height: 680px) and (max-width: 700px) {
+  .hero-sticky { min-height: 560px; }
+  .hero-content { top: 10%; }
+  .cabin-scene { bottom: 7%; }
+  .traveller { bottom: 6%; }
+}
+
+/* Explicit scene depth keeps the cabin and traveller grounded in the landscape. */
+.hero-forest-distant { z-index: 0; }
+.hero-forest-middle { z-index: 2; }
+.cabin-scene { z-index: 3; }
+.snow-path { z-index: 4; }
+.hero-forest-foreground { z-index: 5; }
+.traveller { z-index: 6; }
+.snow-drift { z-index: 7; }
+.snowfall { z-index: 8; }

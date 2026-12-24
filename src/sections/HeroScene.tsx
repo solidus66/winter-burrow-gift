@@ -62,7 +62,7 @@ export default function HeroScene() {
         <div className="sky-glow" aria-hidden="true" />
         <div className="stars" aria-hidden="true" />
         <div className="moon-halo" aria-hidden="true"><span /></div>
-        <div className="parallax-layer" ref={distant}><ForestLayers layer="distant" /></div>
+        <div className="parallax-layer hero-forest-distant" ref={distant}><ForestLayers layer="distant" /></div>
         <div className="snowy-ridge" aria-hidden="true" />
         <div className="cabin-scene" ref={cabin} aria-hidden="true">
           <div className="cabin-smoke"><i /><i /><i /></div>
@@ -75,7 +75,7 @@ export default function HeroScene() {
           <div className="cabin-foundation" />
           <div className="cabin-light" />
         </div>
-        <div className="parallax-layer" ref={middle}><ForestLayers layer="middle" /></div>
+        <div className="parallax-layer hero-forest-middle" ref={middle}><ForestLayers layer="middle" /></div>
         <div className="snow-path" aria-hidden="true" />
         <div className="traveller" aria-hidden="true">
           <span className="traveller-tail" />
@@ -85,7 +85,7 @@ export default function HeroScene() {
           <span className="traveller-scarf" />
           <span className="traveller-lantern"><i /></span>
         </div>
-        <div className="parallax-layer" ref={foreground}><ForestLayers layer="foreground" /></div>
+        <div className="parallax-layer hero-forest-foreground" ref={foreground}><ForestLayers layer="foreground" /></div>
         <div className="snow-drift snow-drift--left" aria-hidden="true" />
         <div className="snow-drift snow-drift--right" aria-hidden="true" />
         <div className="snowfall snowfall--near" aria-hidden="true" />
