@@ -2676,3 +2676,29 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
     align-self: center;
   }
 }
+
+
+/* Keep the present and its little name card clear of the desktop story panel. */
+@media (min-width: 701px) {
+  .arrival-interior .interior-present {
+    left: 23%;
+    right: auto;
+    bottom: 12%;
+    z-index: 4;
+  }
+
+  .arrival-interior .interior-present-card {
+    top: -43%;
+    right: -18%;
+    z-index: 8;
+    white-space: nowrap;
+    font-size: clamp(18px, 1.55vw, 23px);
+    padding: 11px 17px;
+    box-shadow: 0 9px 22px rgba(0, 0, 0, .34), 0 0 0 1px rgba(112, 83, 61, .12);
+  }
+}
+
+/* The fir is deliberately drawn in front of the cabin, not hidden behind it. */
+.activity-art-christmas-tree {
+  filter: drop-shadow(0 8px 13px rgba(5, 15, 17, .42));
+}
