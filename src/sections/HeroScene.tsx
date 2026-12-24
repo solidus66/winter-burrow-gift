@@ -53,12 +53,25 @@ export default function HeroScene() {
         <div className="parallax-layer hero-forest-middle" ref={middle}><ForestLayers layer="middle" /></div>
         <div className="snow-path" aria-hidden="true" />
         <div className="traveller" aria-hidden="true">
-          <span className="traveller-tail" />
-          <span className="traveller-body" />
-          <span className="traveller-ear traveller-ear--one" />
-          <span className="traveller-ear traveller-ear--two" />
-          <span className="traveller-scarf" />
-          <span className="traveller-lantern"><i /></span>
+          <div className="mouse-character">
+            <span className="mouse-tail" />
+            <span className="mouse-body"><i className="mouse-belly" /></span>
+            <span className="mouse-foot mouse-foot--back" />
+            <span className="mouse-foot mouse-foot--front" />
+            <span className="mouse-arm" />
+            <span className="mouse-head">
+              <i className="mouse-ear mouse-ear--back"><b /></i>
+              <i className="mouse-ear mouse-ear--front"><b /></i>
+              <i className="mouse-cheek" />
+              <i className="mouse-muzzle" />
+              <i className="mouse-eye" />
+              <i className="mouse-nose" />
+              <i className="mouse-whiskers" />
+            </span>
+            <span className="mouse-scarf"><i /></span>
+            <span className="mouse-lantern-handle" />
+            <span className="mouse-lantern"><i /></span>
+          </div>
         </div>
         <div className="parallax-layer hero-forest-foreground" ref={foreground}><ForestLayers layer="foreground" /></div>
         <div className="snow-drift snow-drift--left" aria-hidden="true" />
