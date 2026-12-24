@@ -2156,3 +2156,10 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   .activity-art-fireflies circle, .activity-art-lantern, .activity-art-tracks path,
   .activity-art-note, .activity-art-dust circle { animation: none !important; }
 }
+
+/* Keep the wish scene grounded in the cabin interior, not an outdoor snowbank. */
+.activity-art-note { translate: 0 0; rotate: 0deg; }
+@keyframes activity-note-drift {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -5px; rotate: .8deg; }
+}
