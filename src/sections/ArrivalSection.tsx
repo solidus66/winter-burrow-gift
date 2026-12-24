@@ -1,12 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, Gift, Sparkles, X } from 'lucide-react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSceneMotion } from '../hooks/useSceneMotion';
 import ForestLayers from '../components/ForestLayers';
 import CabinIllustration from '../components/CabinIllustration';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function ArrivalSection() {
   const scene = useRef<HTMLElement>(null);
@@ -16,19 +14,12 @@ export default function ArrivalSection() {
   const dialog = useRef<HTMLElement>(null);
   const [isGiftOpen, setIsGiftOpen] = useState(false);
 
-  useEffect(() => {
-    const element = scene.current;
-    if (!element) return;
-    const context = gsap.context(() => {
-      const motion = gsap.matchMedia();
-      motion.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.to(distant.current, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-        gsap.to(foreground.current, { yPercent: 15, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-      });
-      return () => motion.revert();
-    }, element);
-    return () => context.revert();
+  const animateScene = useCallback((element: HTMLElement) => {
+    gsap.to(distant.current, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    gsap.to(foreground.current, { yPercent: 15, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
   }, []);
+
+  useSceneMotion(scene, animateScene);
 
   useEffect(() => {
     if (!isGiftOpen) return;
