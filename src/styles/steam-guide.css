@@ -1,0 +1,25 @@
+/* Steam setup guide with replaceable screenshot frames. */
+.steam-guide { position: relative; overflow: hidden; padding: clamp(90px,10vw,138px) 24px; background: linear-gradient(180deg,#101d25,#172a34 52%,#12212a); }
+.steam-guide::before { content:''; position:absolute; width:600px; height:600px; top:-360px; right:-140px; border-radius:50%; background:radial-gradient(circle,rgba(228,182,111,.1),transparent 68%); pointer-events:none; }
+.steam-guide-inner { position:relative; width:min(1060px,100%); margin:0 auto; }
+.steam-guide-heading { margin-bottom:55px; text-align:center; }
+.steam-guide-heading > p { margin-left:auto; margin-right:auto; }
+.steam-steps { display:grid; gap:20px; }
+.steam-step { display:grid; grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr); align-items:center; gap:clamp(24px,5vw,68px); padding:25px 0; border-top:1px solid rgba(224,237,238,.13); }
+.steam-step-copy { position:relative; padding-left:58px; }
+.steam-step-number { position:absolute; top:0; left:0; color:rgba(228,182,111,.6); font:italic 27px var(--serif); }
+.steam-step-icon { display:grid; place-items:center; width:36px; height:36px; border:1px solid rgba(228,182,111,.28); border-radius:50%; color:var(--lantern); background:rgba(228,182,111,.07); }
+.steam-step h3 { margin:14px 0 7px; color:var(--snow); font:500 30px var(--serif); }
+.steam-step p { max-width:330px; margin:0; color:var(--muted); font-size:12px; line-height:1.75; }
+.steam-download { display:inline-flex; align-items:center; gap:9px; margin-top:15px; padding:10px 14px; border:1px solid rgba(228,182,111,.36); border-radius:999px; color:var(--snow); background:rgba(228,182,111,.1); font-size:11px; text-decoration:none; transition:background .2s; }
+.steam-download:hover { background:rgba(228,182,111,.19); }
+.steam-download svg { color:var(--lantern); }
+.steam-shot { position:relative; aspect-ratio:16/9; min-height:150px; overflow:hidden; border:1px solid rgba(224,237,238,.2); border-radius:5px 18px 5px 18px; background:linear-gradient(145deg,rgba(224,237,238,.075),rgba(8,19,26,.48)); box-shadow:0 18px 48px rgba(0,0,0,.2); }
+.steam-shot::before { content:''; position:absolute; inset:8px; border:1px dashed rgba(224,237,238,.19); border-radius:3px 12px 3px 12px; }
+.steam-shot-placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; text-align:center; color:rgba(233,225,210,.48); }
+.steam-shot-placeholder span { display:grid; place-items:center; width:28px; height:28px; border:1px solid rgba(228,182,111,.3); border-radius:50%; color:var(--lantern); font:italic 14px var(--serif); }
+.steam-shot-placeholder strong { color:rgba(233,225,210,.76); font:500 19px var(--serif); }
+.steam-shot-placeholder small { font-size:9px; letter-spacing:.06em; }
+.steam-guide-note { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:40px; color:rgba(233,225,210,.72); font-size:12px; text-align:center; }
+.steam-guide-note svg { flex:0 0 auto; color:var(--lantern); }
+.steam-guide-next { margin-top:28px; }
