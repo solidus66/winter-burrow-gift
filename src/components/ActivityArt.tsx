@@ -88,50 +88,63 @@ function Lights({ id }: { id: string }) {
 
 function Tracks({ id }: { id: string }) {
   const pine = id + '-pine', snow = id + '-snow', glow = id + '-glow', blur = id + '-blur', wood = id + '-wood', shadow = id + '-shadow';
-  // Five independent routes: each has its own entrance, bends and destination.
-  // The paths deliberately cross, but remain visually traceable from end to end.
+  // The cabin sits in its own clear pocket. The correct trail stops at the snowy
+  // approach below the porch; it never runs across the cabin silhouette.
   const trails = [
-    // Four decoys wander away; the fourth route approaches the cabin door.
-    'M90 520 C35 470 150 445 110 400 S35 350 95 310 S175 265 145 220',
-    'M265 520 C340 475 205 445 270 400 S365 355 320 315 S250 270 300 225',
-    'M435 520 C365 475 510 445 455 400 S375 350 420 305 S515 265 535 220',
-    'M610 520 C690 470 545 445 605 400 S700 350 635 310 S535 275 460 225',
-    'M810 520 C740 475 855 445 805 400 S730 355 790 315 S860 270 825 220',
+    'M92 520 C70 486 35 466 52 432 C70 397 150 397 166 360 C182 326 130 310 116 278 C101 245 126 222 155 206',
+    'M258 520 C230 485 202 461 224 426 C247 389 315 397 329 360 C344 322 286 304 282 270 C278 238 311 218 350 202',
+    'M438 520 C410 488 382 465 399 431 C416 396 483 393 494 357 C506 320 455 302 456 270 C457 239 493 216 535 204',
+    'M610 520 C586 486 558 463 579 430 C600 397 665 395 681 360 C697 327 658 309 655 280 C652 254 676 239 704 232',
+    'M810 520 C785 488 755 465 775 430 C795 395 858 394 870 358 C883 323 837 302 837 270 C837 241 858 220 882 205',
   ];
   const prints: [number, number, number][][] = [
-    [[88,480,-18],[118,448,22],[112,414,-20],[76,378,24],[70,342,-18],[112,308,22],[150,270,-18],[150,235,20]],
-    [[275,480,-20],[300,448,20],[260,416,-22],[250,382,24],[300,350,-18],[335,318,20],[300,278,-18],[300,240,20]],
-    [[425,480,-20],[400,448,22],[450,416,-18],[475,382,20],[430,350,-22],[405,315,20],[460,278,-18],[520,238,20]],
-    [[625,480,-18],[650,448,22],[600,416,-22],[590,382,20],[650,350,-18],[665,318,22],[610,280,-20],[500,242,18]],
-    [[800,480,-20],[770,448,20],[810,416,-18],[820,382,22],[770,350,-20],[760,318,18],[810,278,-18],[825,240,20]],
+    [[88,482,-24],[67,450,18],[76,418,-16],[126,396,22],[160,368,-18],[158,335,18],[124,302,-20],[111,270,18],[140,236,-18]],
+    [[255,482,-22],[225,450,18],[231,418,-18],[281,397,20],[322,367,-18],[326,334,18],[292,301,-18],[283,268,18],[323,235,-18]],
+    [[435,482,-22],[405,451,18],[408,418,-18],[456,397,20],[489,365,-18],[489,333,18],[462,301,-18],[458,269,18],[500,235,-18]],
+    [[607,482,-22],[578,451,18],[585,418,-18],[635,397,20],[676,367,-18],[681,337,18],[660,307,-18],[660,278,18],[690,250,-18]],
+    [[807,482,-22],[778,451,18],[783,418,-18],[831,397,20],[864,366,-18],[865,334,18],[840,301,-18],[840,269,18],[867,235,-18]],
   ];
   return (
     <>
       <g className="activity-art-back">
-        <Pine x={90} y={285} scale={1.45} fill={pine}/><Pine x={810} y={275} scale={1.5} fill={pine}/><Pine x={235} y={270} scale={.95} fill={pine}/><Pine x={700} y={275} scale={.9} fill={pine}/>
-        <Cabin x={460} y={185} scale={.78} wood={wood} glow={glow} blur={blur} shadow={shadow}/>
+        <Pine x={70} y={300} scale={1.42} fill={pine}/>
+        <Pine x={225} y={275} scale={.88} fill={pine}/>
+        <Pine x={860} y={285} scale={1.38} fill={pine}/>
+        <Pine x={700} y={275} scale={.82} fill={pine}/>
+        <Cabin x={704} y={112} scale={.49} wood={wood} glow={glow} blur={blur} shadow={shadow}/>
+        <path d="M624 235Q705 211 782 235L797 255Q708 239 613 258Z" fill="#dfe7df" opacity=".8"/>
+        <path d="M632 252Q704 236 787 254" fill="none" stroke="#f4f0e3" strokeWidth="5" strokeLinecap="round"/>
+        <ellipse cx="704" cy="275" rx="80" ry="24" fill="#e8e8d9" opacity=".2"/>
       </g>
       <Ground snow={snow}/>
-      <g className="activity-art-glow"><ellipse cx="460" cy="270" rx="120" ry="95" fill={`url(#${glow})`} filter={`url(#${blur})`}/></g>
+      <g className="activity-art-glow">
+        <ellipse cx="704" cy="247" rx="110" ry="72" fill={\`url(#\${glow})\`} filter={\`url(#\${blur})\`} opacity=".55"/>
+      </g>
       <g className="activity-art-tracks">
         {trails.map((d, i) => (
-          <path key={i} d={d} className={i === 3 ? 'activity-trail activity-trail--hint' : 'activity-trail'} />
+          <g key={i} className={i === 3 ? 'activity-trail-group activity-trail-group--hint' : 'activity-trail-group'}>
+            <path d={d} className="activity-trail-bed"/>
+            <path d={d} className={i === 3 ? 'activity-trail activity-trail--hint' : 'activity-trail'}/>
+          </g>
         ))}
         {prints.map((route, routeIndex) => (
           <g key={routeIndex} className="activity-footprint-route">
             {route.map(([x,y,angle], i) => (
-              <g key={i} transform={`translate(${x} ${y}) rotate(${angle})`} opacity=".9">
-                <ellipse cx="-5" cy="0" rx="4.5" ry="7.5" fill="#f3f1e7"/>
-                <ellipse cx="5" cy="0" rx="4.5" ry="7.5" fill="#f3f1e7"/>
+              <g key={i} transform={\`translate(\${x} \${y}) rotate(\${angle})\`} opacity=".96">
+                <ellipse cx="-5.5" cy="0" rx="4.3" ry="7" fill="#f8f6ec"/>
+                <ellipse cx="5.5" cy="0" rx="4.3" ry="7" fill="#f8f6ec"/>
               </g>
             ))}
           </g>
         ))}
       </g>
+      <g className="activity-art-track-details">
+        <path d="M0 475Q125 448 250 478T500 472T900 475" fill="none" stroke="#f4f1e7" strokeOpacity=".22" strokeWidth="3"/>
+        <path d="M0 505Q160 480 300 505T620 500T900 504" fill="none" stroke="#dce6df" strokeOpacity=".25" strokeWidth="2"/>
+      </g>
     </>
   );
 }
-
 function Wish({ id }: { id: string }) {
   const glow = id + '-glow', blur = id + '-blur';
   return (
