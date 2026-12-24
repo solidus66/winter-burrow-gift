@@ -3113,9 +3113,14 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 }
 
 
-/* Soft chimney smoke: three staggered wisps drift upward and dissolve. */
+/* Visible chimney smoke: keep the wisps inside the SVG viewBox and give them a defined silhouette. */
+.cabin-smoke {
+  overflow: visible;
+}
 .cabin-smoke-puff {
   opacity: 0;
+  stroke-width: 5.5;
+  filter: none;
   transform-box: fill-box;
   transform-origin: 50% 100%;
   animation: cabin-smoke-rise 4.2s ease-out infinite;
@@ -3124,14 +3129,14 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 .cabin-smoke-puff--three { animation-delay: -2.8s; }
 @keyframes cabin-smoke-rise {
   0% { opacity: 0; transform: translate3d(-2px, 8px, 0) scale(.72); }
-  18% { opacity: .48; }
-  72% { opacity: .22; }
+  18% { opacity: .78; }
+  72% { opacity: .38; }
   100% { opacity: 0; transform: translate3d(9px, -31px, 0) scale(1.28); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cabin-smoke-puff {
     animation: none;
-    opacity: .22;
+    opacity: .45;
     transform: none;
   }
 }

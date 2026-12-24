@@ -4,7 +4,7 @@ type Props = { className?: string; style?: CSSProperties };
 
 export default function CabinIllustration({ className = '', style }: Props) {
   return (
-    <svg className={className} style={style} viewBox="-185 -125 370 320" role="img" aria-label="Уютный деревянный домик под снегом" preserveAspectRatio="xMidYMid meet">
+    <svg className={className} style={style} viewBox="-185 -180 370 375" role="img" aria-label="Уютный деревянный домик под снегом" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="cabin-wood" x1="0" y1="0" x2="1" y2="1">
           <stop stopColor="#987257" /><stop offset="1" stopColor="#4d3b32" />
