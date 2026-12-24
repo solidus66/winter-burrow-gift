@@ -2248,3 +2248,61 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   min-width: 100%;
   min-height: 100%;
 }
+
+
+/* First illustrated art pass: replace the geometric hero with the generated winter scene. */
+.hero-painted-scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 62%;
+  background-image:
+    linear-gradient(90deg, rgba(13, 25, 34, .82) 0%, rgba(13, 25, 34, .58) 34%, rgba(13, 25, 34, .08) 72%, rgba(13, 25, 34, .22) 100%),
+    linear-gradient(180deg, rgba(13, 25, 34, .08) 55%, #111d26 100%),
+    url('/assets/01-winter-moodboard.webp');
+  background-size: 100% 100%, 100% 100%, 100% auto;
+  background-position: center, center, center top;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.hero-sticky > .stars,
+.hero-sticky > .snowfall {
+  z-index: 2;
+}
+
+.hero-content {
+  z-index: 8;
+  top: 12%;
+  width: min(570px, 48vw);
+  text-shadow: 0 2px 22px rgba(5, 13, 19, .35);
+}
+
+.hero-content .hero-description {
+  color: rgba(232, 237, 230, .86);
+}
+
+@media (max-width: 800px) {
+  .hero-painted-scene {
+    height: 66%;
+    background-image:
+      linear-gradient(180deg, rgba(13, 25, 34, .35), rgba(13, 25, 34, .6) 58%, #111d26 100%),
+      url('/assets/01-winter-moodboard.webp');
+    background-size: 100% 100%, auto 100%;
+    background-position: center, 43% top;
+  }
+
+  .hero-content {
+    top: 8%;
+    width: calc(100% - 48px);
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-painted-scene { height: 62%; background-position: center, 39% top; }
+  .hero-content { top: 7%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-painted-scene { transform: none; }
+}
