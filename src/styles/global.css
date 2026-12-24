@@ -2306,3 +2306,17 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 @media (prefers-reduced-motion: reduce) {
   .hero-painted-scene { transform: none; }
 }
+
+
+/* The painted scene already contains the cabin, trees and traveller. Avoid double-rendering the old CSS mockups. */
+.hero-sticky > .moon-halo,
+.hero-sticky > .hero-forest-distant,
+.hero-sticky > .snowy-ridge,
+.hero-sticky > .cabin-scene,
+.hero-sticky > .hero-forest-middle,
+.hero-sticky > .snow-path,
+.hero-sticky > .traveller,
+.hero-sticky > .hero-forest-foreground,
+.hero-sticky > .snow-drift {
+  display: none;
+}
