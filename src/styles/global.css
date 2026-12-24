@@ -2945,3 +2945,26 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
     height: 120px;
   }
 }
+
+
+/* Final visual balance: a closed room gift and larger activity artwork. */
+.arrival-interior .interior-gift-box .gift-modal-lid {
+  animation: none !important;
+  transform: none !important;
+}
+
+@media (min-width: 801px) {
+  .journey-chapter {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .journey-chapter .chapter-art {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 900 / 520;
+  }
+}
