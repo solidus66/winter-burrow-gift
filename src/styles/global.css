@@ -3509,3 +3509,7 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 @media (max-width: 700px) {
   .steam-shot { min-height: 0; }
 }
+
+
+/* A quiet footnote for the secret word in the Steam login step. */
+.steam-step .steam-secret-note { margin-top: 7px; color: rgba(228,182,111,.78); font-size: 11px; font-style: italic; line-height: 1.65; }
