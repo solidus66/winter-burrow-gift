@@ -3472,3 +3472,19 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 @media (min-width: 701px) {
   .story-lantern-tree { left: 9%; }
 }
+
+
+/* Center the Steam download action and the gift-modal continuation beneath their content blocks. */
+.steam-step-copy .steam-download {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gift-modal-content .gift-modal-continue {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
