@@ -11,8 +11,6 @@ export default function ArrivalSection() {
   const scene = useRef<HTMLElement>(null);
   const distant = useRef<HTMLDivElement>(null);
   const foreground = useRef<HTMLDivElement>(null);
-  const light = useRef<HTMLDivElement>(null);
-  const copy = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const [isGiftOpen, setIsGiftOpen] = useState(false);
 
@@ -24,8 +22,6 @@ export default function ArrivalSection() {
       motion.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.to(distant.current, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
         gsap.to(foreground.current, { yPercent: 15, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-        gsap.fromTo(light.current, { opacity: 0.35, scale: 0.82 }, { opacity: 1, scale: 1.08, ease: 'none', scrollTrigger: { trigger: element, start: 'top 80%', end: 'center center', scrub: 1 } });
-        gsap.fromTo(copy.current, { y: 38, opacity: 0.25 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: element, start: 'top 75%', end: 'center center', scrub: 1 } });
       });
       return () => motion.revert();
     }, element);
@@ -58,9 +54,7 @@ export default function ArrivalSection() {
     <div className="gift-modal" role="presentation">
       <button className="gift-modal-backdrop" type="button" aria-label="Закрыть подарок" onClick={() => setIsGiftOpen(false)} />
       <section className="gift-modal-panel" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
-        <button className="gift-modal-close" ref={closeButton} type="button" onClick={() => setIsGiftOpen(false)} aria-label="Закрыть окно">
-          <X size={20} />
-        </button>
+        <button className="gift-modal-close" ref={closeButton} type="button" onClick={() => setIsGiftOpen(false)} aria-label="Закрыть окно"><X size={20} /></button>
         <div className="gift-modal-scene" aria-hidden="true">
           <div className="gift-modal-aura" />
           <div className="gift-modal-rays" />
@@ -81,19 +75,17 @@ export default function ArrivalSection() {
         </div>
         <div className="gift-modal-content">
           <div className="gift-modal-kicker"><Sparkles size={14} /> Для тебя</div>
-          <h2 id="gift-modal-title">Твоё маленькое<br /><em>зимнее приключение.</em></h2>
-          <p>Маленький домик среди заснеженного леса, уютные вечера и история, в которую теперь можно отправиться самой.</p>
+          <h2 id="gift-modal-title">Для тебя приготовили<br /><em>кое-что особенное.</em></h2>
+          <p>В этой коробке спрятано приглашение в маленький зимний мир. Там тебя ждут заснеженные тропинки, тихие вечера у камина и множество историй, которые ещё только предстоит узнать.</p>
           <div className="gift-modal-game">
             <div className="gift-modal-game-mark"><Gift size={19} /></div>
             <div>
               <span>Твой подарок</span>
               <strong>Winter Burrow</strong>
-              <small>И дополнение к нему</small>
+              <small>Winter Burrow + дополнение.</small>
             </div>
           </div>
-          <button className="gift-modal-continue" type="button" onClick={continueJourney}>
-            Продолжить путешествие <ArrowDown size={16} />
-          </button>
+          <button className="gift-modal-continue" type="button" onClick={continueJourney}>Кажется, это ещё не всё <ArrowDown size={16} /></button>
         </div>
       </section>
     </div>,
@@ -102,47 +94,54 @@ export default function ArrivalSection() {
 
   return (
     <>
-      <section className="arrival-scroll" id="gift" ref={scene} aria-labelledby="arrival-title">
-        <div className="arrival-sticky">
-          <div className="arrival-backdrop" aria-hidden="true" />
-          <div className="arrival-moon" aria-hidden="true" />
-          <div className="parallax-layer arrival-forest-distant" ref={distant}><ForestLayers layer="distant" /></div>
-          <div className="arrival-cabin cabin-scene" aria-hidden="true">
-            <div className="cabin-smoke"><i /><i /><i /></div>
-            <div className="cabin-roof" />
-            <div className="cabin-wall">
-              <span className="cabin-window cabin-window--left" />
-              <span className="cabin-door"><i /></span>
-              <span className="cabin-window cabin-window--right" />
-            </div>
-            <div className="cabin-foundation" />
-            <div className="cabin-light" />
+      <section className="arrival-exterior" ref={scene} aria-labelledby="arrival-title">
+        <div className="arrival-exterior-backdrop" aria-hidden="true" />
+        <div className="arrival-exterior-moon" aria-hidden="true" />
+        <div className="parallax-layer arrival-exterior-distant" ref={distant}><ForestLayers layer="distant" /></div>
+        <div className="arrival-exterior-cabin cabin-scene" aria-hidden="true">
+          <div className="cabin-smoke"><i /><i /><i /></div>
+          <div className="cabin-roof" />
+          <div className="cabin-wall">
+            <span className="cabin-window cabin-window--left" />
+            <span className="cabin-door"><i /></span>
+            <span className="cabin-window cabin-window--right" />
           </div>
-          <div className="arrival-lantern-glow" ref={light} aria-hidden="true" />
-          <div className="arrival-snow-path" aria-hidden="true" />
-          <div className="parallax-layer arrival-forest-foreground" ref={foreground}><ForestLayers layer="foreground" /></div>
-          <div className="snowfall snowfall--near" aria-hidden="true" />
-          <div className="arrival-copy" ref={copy}>
-            <div className="arrival-kicker"><Sparkles size={14} /> Конец тропинки</div>
-            <h2 id="arrival-title">Ты дошла<br /><em>до дома.</em></h2>
-            <p>В окне горит свет, внутри тепло, а у порога уже кое-что ждёт именно тебя.</p>
-            <button className="arrival-open" type="button" onClick={() => setIsGiftOpen(true)} aria-haspopup="dialog">
-              Открыть подарок <Gift size={17} />
-            </button>
-          </div>
-          <div className="arrival-gift-art" aria-hidden="true">
-            <div className="arrival-gift-halo" />
-            <div className="arrival-gift-box">
-              <span className="arrival-gift-lid" />
-              <span className="arrival-gift-ribbon arrival-gift-ribbon--vertical" />
-              <span className="arrival-gift-ribbon arrival-gift-ribbon--horizontal" />
-              <span className="arrival-gift-bow arrival-gift-bow--left" />
-              <span className="arrival-gift-bow arrival-gift-bow--right" />
-            </div>
-            <span className="arrival-gift-snow arrival-gift-snow--one" />
-            <span className="arrival-gift-snow arrival-gift-snow--two" />
-          </div>
-          <div className="arrival-caption">Там, где всегда ждут</div>
+          <div className="cabin-foundation" />
+          <div className="cabin-light" />
+        </div>
+        <div className="arrival-exterior-foreground" ref={foreground}><ForestLayers layer="foreground" /></div>
+        <div className="snowfall snowfall--near" aria-hidden="true" />
+        <div className="arrival-exterior-copy">
+          <div className="arrival-kicker"><Sparkles size={14} /> Конец тропинки</div>
+          <h2 id="arrival-title">Ты пришла<br /><em>к дому.</em></h2>
+          <p>Вот и он. Небольшой домик, затерявшийся среди высоких елей. Из трубы поднимается тонкая струйка дыма, а в окнах мерцает тёплый свет. Похоже, внутри кто-то уже приготовился к уютному зимнему вечеру.</p>
+          <a className="arrival-open" href="#gift-room">Войти в домик <ArrowDown size={16} /></a>
+        </div>
+        <div className="arrival-exterior-caption">Конец долгой лесной тропинки</div>
+      </section>
+
+      <section className="arrival-interior" id="gift-room" aria-labelledby="interior-title">
+        <div className="interior-room-glow" aria-hidden="true" />
+        <div className="interior-window interior-window--left" aria-hidden="true" />
+        <div className="interior-window interior-window--right" aria-hidden="true" />
+        <div className="interior-fireplace" aria-hidden="true"><i /><span /></div>
+        <div className="interior-shelf" aria-hidden="true" />
+        <div className="interior-rug" aria-hidden="true" />
+        <div className="interior-present" aria-hidden="true">
+          <span className="interior-present-lid" />
+          <span className="interior-present-ribbon interior-present-ribbon--vertical" />
+          <span className="interior-present-ribbon interior-present-ribbon--horizontal" />
+          <span className="interior-present-bow interior-present-bow--left" />
+          <span className="interior-present-bow interior-present-bow--right" />
+          <span className="interior-present-card">Для тебя</span>
+        </div>
+        <div className="interior-copy">
+          <div className="arrival-kicker"><Sparkles size={14} /> Тёплый приём</div>
+          <h2 id="interior-title">Кажется, здесь<br /><em>тебя ждали.</em></h2>
+          <p>Внутри оказалось совсем не так, как снаружи: тепло, тихо и по-домашнему уютно. Где-то потрескивают дрова, а мягкий свет ламп освещает небольшую комнату.</p>
+          <p>У стены стоит нарядно украшенная коробка. На ней лежит маленькая открытка, а на ней написано твоё имя.</p>
+          <p>Кажется, этот подарок всё это время ждал именно тебя.</p>
+          <button className="arrival-open" type="button" onClick={() => setIsGiftOpen(true)} aria-haspopup="dialog">Открыть подарок <Gift size={17} /></button>
         </div>
       </section>
       {giftModal}
