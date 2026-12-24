@@ -124,15 +124,43 @@ export default function ArrivalSection() {
         <div className="interior-room-glow" aria-hidden="true" />
         <div className="interior-window interior-window--left" aria-hidden="true" />
         <div className="interior-window interior-window--right" aria-hidden="true" />
-        <div className="interior-fireplace" aria-hidden="true"><i /><span /></div>
+        <div className="interior-fireplace" aria-hidden="true">
+          <div className="interior-fireplace-stone" />
+          <div className="interior-fireplace-mantel" />
+          <div className="interior-fireplace-hearth" />
+          <div className="interior-fireplace-flame"><i /><b /><span /></div>
+          <div className="interior-fireplace-logs"><i /><i /></div>
+          <div className="interior-fireplace-embers"><i /><i /><i /></div>
+        </div>
         <div className="interior-shelf" aria-hidden="true" />
         <div className="interior-rug" aria-hidden="true" />
-        <div className="interior-present" aria-hidden="true">
-          <span className="interior-present-lid" />
-          <span className="interior-present-ribbon interior-present-ribbon--vertical" />
-          <span className="interior-present-ribbon interior-present-ribbon--horizontal" />
-          <span className="interior-present-bow interior-present-bow--left" />
-          <span className="interior-present-bow interior-present-bow--right" />
+        <div className="interior-christmas-tree" aria-hidden="true">
+          <span className="interior-tree-star">✦</span>
+          <span className="interior-tree-top" />
+          <span className="interior-tree-middle" />
+          <span className="interior-tree-bottom" />
+          <span className="interior-tree-trunk" />
+          <i className="interior-tree-light interior-tree-light--one" />
+          <i className="interior-tree-light interior-tree-light--two" />
+          <i className="interior-tree-light interior-tree-light--three" />
+          <i className="interior-tree-light interior-tree-light--four" />
+          <i className="interior-tree-bauble interior-tree-bauble--one" />
+          <i className="interior-tree-bauble interior-tree-bauble--two" />
+          <i className="interior-tree-bauble interior-tree-bauble--three" />
+        </div>
+        <div className="interior-present interior-gift-wrap" aria-hidden="true">
+          <div className="gift-modal-box interior-gift-box">
+            <div className="gift-modal-box-inside" />
+            <div className="gift-modal-box-front">
+              <span className="gift-modal-ribbon gift-modal-ribbon--vertical" />
+              <span className="gift-modal-ribbon gift-modal-ribbon--horizontal" />
+            </div>
+            <div className="gift-modal-lid">
+              <span className="gift-modal-lid-ribbon" />
+              <span className="gift-modal-bow gift-modal-bow--left" />
+              <span className="gift-modal-bow gift-modal-bow--right" />
+            </div>
+          </div>
           <span className="interior-present-card">Для тебя</span>
         </div>
         <div className="interior-copy">
