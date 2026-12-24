@@ -41,7 +41,7 @@ export default function HeroScene() {
         <div className="parallax-layer hero-forest-distant" ref={distant}><ForestLayers layer="distant" /></div>
         <div className="snowy-ridge" aria-hidden="true" />
         <div className="cabin-scene" ref={cabin} aria-hidden="true"><CabinIllustration className="cabin-illustration" /></div>
-        <div className="parallax-layer hero-forest-middle ref={middle}><ForestLayers layer="middle" /></div>
+        src/sections/HeroScene.tsx,<div className="parallax-layer hero-forest-middle" ref={middle}><ForestLayers layer="middle" /></div>
         <div className="snow-path" aria-hidden="true" />
         <div className="traveller" aria-hidden="true">
           <div className="mouse-character">

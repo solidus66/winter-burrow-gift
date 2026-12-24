@@ -100,7 +100,7 @@ export default function ArrivalSection() {
         <div className="arrival-exterior-moon" aria-hidden="true" />
         <div className="parallax-layer arrival-exterior-distant" ref={distant}><ForestLayers layer="distant" /></div>
         <div className="arrival-exterior-cabin cabin-scene" aria-hidden="true"><CabinIllustration className="cabin-illustration" /></div>
-        <div className="arrival-exterior-foreground ref={foreground}><ForestLayers layer="foreground" /></div>
+        src/sections/ArrivalSection.tsx,<div className="arrival-exterior-foreground" ref={foreground}><ForestLayers layer="foreground" /></div>
         <div className="snowfall snowfall--near" aria-hidden="true" />
         <div className="arrival-exterior-copy">
           <div className="arrival-kicker"><Sparkles size={14} /> Конец тропинки</div>

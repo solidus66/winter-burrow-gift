@@ -31,7 +31,7 @@ export default function EpilogueSection() {
       <div className="epilogue-sky" aria-hidden="true" />
       <div className="epilogue-snow epilogue-snow--back" aria-hidden="true" />
       <div className="epilogue-workshop" aria-hidden="true"><CabinIllustration className="cabin-illustration epilogue-cabin-art" /></div>
-      <div className="epilogue-snow epilogue-snow--front aria-hidden="true" />
+      src/sections/EpilogueSection.tsx,<div className="epilogue-snow epilogue-snow--front" aria-hidden="true" />
       <div className="epilogue-note" ref={note}>
         <div className="epilogue-kicker"><Sparkles size={15} /> Послание из мастерской</div>
         <h2 id="epilogue-title">Где-то за холмами<br /><em>ещё горит свет</em></h2>
