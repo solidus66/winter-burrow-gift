@@ -1,1 +1,24 @@
-:root{color-scheme:dark;--night-950:#0b141d;--night-900:#101b25;--night-800:#182a38;--ice-300:#b9d0dc;--ice-100:#e6f0f1;--paper:#eee7d9;--lantern:#e9bd78;--text:#edf3f2;--muted:#b7c7ce;--glass:rgba(224,240,246,.075);--glass-border:rgba(224,240,246,.18);--content-width:1180px}
+:root {
+  color-scheme: dark;
+  --night-950: #10191f;
+  --night-900: #17232b;
+  --night-850: #1d2d37;
+  --night-800: #263746;
+  --pine-700: #35443f;
+  --ice-300: #a9bbc2;
+  --ice-100: #e9f0ef;
+  --snow: #e9e1d2;
+  --lantern: #e4b66f;
+  --berry: #a65f50;
+  --wood: #76513c;
+  --muted-gold: #b99560;
+  --text: #edf1ed;
+  --muted: #bac6c8;
+  --glass: rgba(224, 237, 238, .075);
+  --glass-strong: rgba(224, 237, 238, .12);
+  --glass-border: rgba(224, 237, 238, .2);
+  --content-width: 1180px;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Manrope', Inter, ui-sans-serif, system-ui, sans-serif;
+  --hand: 'Caveat', cursive;
+}
