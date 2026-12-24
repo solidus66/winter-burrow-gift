@@ -15,8 +15,8 @@ export default function EpilogueSection() {
     const context = gsap.context(() => {
       const motion = gsap.matchMedia();
       motion.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(note.current, { y: 42, opacity: 0.25 }, {
-          y: 0, opacity: 1, ease: 'none',
+        gsap.fromTo(note.current, { opacity: 0.25 }, {
+          opacity: 1, ease: 'none',
           scrollTrigger: { trigger: element, start: 'top 75%', end: 'center center', scrub: 1 },
         });
       });
