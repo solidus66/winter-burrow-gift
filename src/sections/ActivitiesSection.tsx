@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowDown, Footprints, Sparkles, Snowflake } from 'lucide-react';
+import ActivityArt from '../components/ActivityArt';
 
 const lights = [0, 1, 2, 3, 4];
 const tracks = [0, 1, 2];
@@ -20,13 +21,7 @@ export default function ActivitiesSection() {
   return (
     <div className="journey-chapters" id="activities">
       <section className="journey-chapter journey-chapter--lights" aria-labelledby="lights-title">
-        <div className="chapter-art chapter-art--lights" aria-hidden="true">
-          <div className="chapter-art-moon" />
-          <div className="chapter-pines"><i /><i /><i /><i /><i /></div>
-          <div className="chapter-snowbank" />
-          <div className="chapter-lantern-large"><span /></div>
-          <div className="chapter-fireflies"><i /><i /><i /><i /><i /><i /><i /></div>
-        </div>
+        <div className="chapter-art chapter-art--lights"><ActivityArt scene="lights" /></div>
         <div className="chapter-copy">
           <div className="chapter-kicker"><Snowflake size={16} /> Глава вторая · Потерянные огоньки</div>
           <h2 id="lights-title">Потерянные<br /><em>огоньки</em></h2>
@@ -52,16 +47,7 @@ export default function ActivitiesSection() {
       </section>
 
       <section className="journey-chapter journey-chapter--tracks" id="tracks" aria-labelledby="tracks-title">
-        <div className="chapter-art chapter-art--tracks" aria-hidden="true">
-          <div className="track-art-tree track-art-tree--one" />
-          <div className="track-art-tree track-art-tree--two" />
-          <div className="track-art-tree track-art-tree--three" />
-          <div className="track-path track-path--left" />
-          <div className="track-path track-path--middle" />
-          <div className="track-path track-path--right" />
-          <div className="track-cabin"><span /></div>
-          <div className="track-art-snow" />
-        </div>
+        <div className="chapter-art chapter-art--tracks"><ActivityArt scene="tracks" /></div>
         <div className="chapter-copy">
           <div className="chapter-kicker"><Footprints size={16} /> Глава третья · Таинственные следы</div>
           <h2 id="tracks-title">Таинственные<br /><em>следы</em></h2>
@@ -89,12 +75,7 @@ export default function ActivitiesSection() {
       </section>
 
       <section className="journey-chapter journey-chapter--wish" id="wish" aria-labelledby="wish-title">
-        <div className="chapter-art chapter-art--wish" aria-hidden="true">
-          <div className="wish-art-window"><span /></div>
-          <div className="wish-art-fireplace"><i /></div>
-          <div className="wish-art-note"><span>✦</span></div>
-          <div className="wish-art-snow" />
-        </div>
+        <div className="chapter-art chapter-art--wish"><ActivityArt scene="wish" /></div>
         <div className="chapter-copy">
           <div className="chapter-kicker"><Sparkles size={16} /> Глава четвёртая · Желание под снегом</div>
           <h2 id="wish-title">Желание<br /><em>под снегом</em></h2>

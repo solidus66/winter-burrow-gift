@@ -2107,3 +2107,52 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   .journey-chapter { padding-top: 40px; padding-bottom: 48px; }
   .chapter-art { height: 145px; min-height: 145px; }
 }
+
+
+/* Layered illustrated activity scenes. SVG groups remain independently animatable. */
+.chapter-art {
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(218, 231, 226, .13);
+  border-radius: 8px 28px 8px 28px;
+  background: #172a32;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .22), inset 0 0 35px rgba(206, 225, 217, .035);
+}
+
+.activity-art-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.activity-art-back { opacity: .94; }
+.activity-art-mid { transform-origin: 50% 100%; }
+.activity-art-fireflies circle:first-child { animation: activity-glimmer 3.8s ease-in-out infinite alternate; }
+.activity-art-fireflies g:nth-child(2n) circle:first-child { animation-delay: -1.7s; }
+.activity-art-lantern { transform-box: fill-box; transform-origin: 50% 50%; animation: activity-lantern-breathe 4.5s ease-in-out infinite; }
+.activity-art-tracks path:nth-child(2) { animation: activity-path-glow 3.6s ease-in-out infinite alternate; }
+.activity-art-note { transform-box: fill-box; transform-origin: 50% 70%; animation: activity-note-drift 5.5s ease-in-out infinite; }
+.activity-art-dust circle { animation: activity-glimmer 4.2s ease-in-out infinite alternate; }
+.activity-art-dust circle:nth-child(2n) { animation-delay: -2s; }
+
+@keyframes activity-glimmer {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+@keyframes activity-lantern-breathe {
+  0%, 100% { filter: brightness(.94); }
+  50% { filter: brightness(1.16); }
+}
+@keyframes activity-path-glow {
+  from { stroke-opacity: .42; }
+  to { stroke-opacity: .95; }
+}
+@keyframes activity-note-drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(.8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-art-fireflies circle, .activity-art-lantern, .activity-art-tracks path,
+  .activity-art-note, .activity-art-dust circle { animation: none !important; }
+}
