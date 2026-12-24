@@ -1,11 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { ArrowDown, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSceneMotion } from '../hooks/useSceneMotion';
 import ForestLayers from '../components/ForestLayers';
 import CabinIllustration from '../components/CabinIllustration';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroScene() {
   const scene = useRef<HTMLElement>(null);
@@ -15,22 +13,15 @@ export default function HeroScene() {
   const content = useRef<HTMLDivElement>(null);
   const cabin = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const element = scene.current;
-    if (!element) return;
-    const context = gsap.context(() => {
-      const motion = gsap.matchMedia();
-      motion.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.to(distant.current, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
-        gsap.to(middle.current, { yPercent: 17, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
-        gsap.to(foreground.current, { yPercent: 26, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
-        gsap.to(cabin.current, { yPercent: 11, scale: 1.035, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
-        gsap.to(content.current, { y: -72, opacity: 0, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: '58% top', scrub: 0.65 } });
-      });
-      return () => motion.revert();
-    }, element);
-    return () => context.revert();
+  const animateScene = useCallback((element: HTMLElement) => {
+    gsap.to(distant.current, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
+    gsap.to(middle.current, { yPercent: 17, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
+    gsap.to(foreground.current, { yPercent: 26, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
+    gsap.to(cabin.current, { yPercent: 11, scale: 1.035, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
+    gsap.to(content.current, { y: -72, opacity: 0, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: '58% top', scrub: 0.65 } });
   }, []);
+
+  useSceneMotion(scene, animateScene);
 
   return (
     <section className="hero-scroll" ref={scene} aria-label="Начало зимнего путешествия">
