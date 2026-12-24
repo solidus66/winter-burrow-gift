@@ -67,14 +67,14 @@ export default function StorySection() {
         <div className="story-grain" aria-hidden="true" />
 
         <div className="story-glass" ref={copy}>
-          <div className="story-mark"><Footprints size={17} strokeWidth={1.4} /> Глава первая <span /> Тихий вечер</div>
+          <div className="story-mark"><Footprints size={17} strokeWidth={1.4} /> Глава первая <span /> Тёплый свет</div>
           <h2 id="story-title">Следуй за<br /><em>огоньком</em></h2>
-          <p>Между заснеженными елями виднеется тёплый свет. Кажется, он указывает дорогу. Кто-то уже оставил для тебя следы.</p>
+          <p>Ты уже немного углубилась в лес. Вокруг только высокие ели, мягкий снег под ногами и тишина, которую изредка нарушает треск веток. Вдруг среди деревьев появляется тёплый огонёк. Неподалёку виднеются маленькие следы. Похоже, здесь кто-то проходил совсем недавно. Интересно, куда он направлялся и что там можно найти?</p>
           <a className="story-next" href="#activities">
-            Здесь начинается маленькое приключение <ArrowDown size={15} />
+            Давай пойдём за огоньком <ArrowDown size={15} />
           </a>
         </div>
-        <div className="story-side-note">Иногда самые важные истории<br />начинаются с маленького шага.</div>
+        <div className="story-side-note">Иногда достаточно заметить один маленький огонёк, чтобы найти дорогу.</div>
         <div className="story-scroll-hint">Ещё немного дальше</div>
       </div>
     </section>
