@@ -13,6 +13,7 @@ export default function ArrivalSection() {
   const distant = useRef<HTMLDivElement>(null);
   const foreground = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLElement>(null);
   const [isGiftOpen, setIsGiftOpen] = useState(false);
 
   useEffect(() => {
@@ -31,17 +32,60 @@ export default function ArrivalSection() {
 
   useEffect(() => {
     if (!isGiftOpen) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
+
+    const dialogElement = dialog.current;
+    if (!dialogElement) return;
+
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeButton.current?.focus();
+    const appRoot = document.getElementById('root');
+    const previousInert = appRoot?.inert ?? false;
+    const focusableSelector = [
+      'a[href]',
+      'button:not([disabled])',
+      'input:not([disabled])',
+      'select:not([disabled])',
+      'textarea:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])',
+    ].join(', ');
+
+    const getFocusableElements = () =>
+      Array.from(dialogElement.querySelectorAll<HTMLElement>(focusableSelector));
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsGiftOpen(false);
+      if (event.key === 'Escape') {
+        setIsGiftOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = getFocusableElements();
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (!firstElement || !lastElement) {
+        event.preventDefault();
+        dialogElement.focus();
+        return;
+      }
+      if (event.shiftKey && (document.activeElement === firstElement || !dialogElement.contains(document.activeElement))) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && (document.activeElement === lastElement || !dialogElement.contains(document.activeElement))) {
+        event.preventDefault();
+        firstElement.focus();
+      }
     };
+
+    document.body.style.overflow = 'hidden';
+    if (appRoot) appRoot.inert = true;
+    closeButton.current?.focus();
     document.addEventListener('keydown', handleKeyDown);
+
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      if (appRoot) appRoot.inert = previousInert;
       previousFocus?.focus();
     };
   }, [isGiftOpen]);
@@ -54,7 +98,7 @@ export default function ArrivalSection() {
   const giftModal = isGiftOpen ? createPortal(
     <div className="gift-modal" role="presentation">
       <button className="gift-modal-backdrop" type="button" aria-label="Закрыть подарок" onClick={() => setIsGiftOpen(false)} />
-      <section className="gift-modal-panel" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+      <section className="gift-modal-panel" ref={dialog} role="dialog" aria-modal="true" aria-labelledby="gift-modal-title" tabIndex={-1}>
         <button className="gift-modal-close" ref={closeButton} type="button" onClick={() => setIsGiftOpen(false)} aria-label="Закрыть окно"><X size={20} /></button>
         <div className="gift-modal-scene" aria-hidden="true">
           <div className="gift-modal-aura" />
