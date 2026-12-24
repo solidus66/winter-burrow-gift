@@ -2610,3 +2610,48 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 @media (prefers-reduced-motion: reduce) {
   .activity-art-tracks .activity-trail--hint { animation: none; }
 }
+
+
+/* Trail puzzle redraw: five high-contrast snow paths with readable footprints. */
+.activity-art-tracks .activity-trail-bed {
+  fill: none;
+  stroke: rgba(31, 49, 48, .42);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.activity-art-tracks .activity-trail {
+  fill: none;
+  stroke: #f5f2e7;
+  stroke-width: 13;
+  stroke-dasharray: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px rgba(22, 38, 40, .42));
+}
+.activity-art-tracks .activity-trail-group:nth-child(2) .activity-trail {
+  stroke: #dce8e2;
+}
+.activity-art-tracks .activity-trail-group:nth-child(3) .activity-trail {
+  stroke: #fff8e9;
+}
+.activity-art-tracks .activity-trail-group:nth-child(4) .activity-trail {
+  stroke: #e8eee6;
+}
+.activity-art-tracks .activity-trail-group:nth-child(5) .activity-trail {
+  stroke: #d8e4e0;
+}
+.activity-art-tracks .activity-trail-group--hint .activity-trail {
+  stroke: #f4d49b;
+  stroke-width: 15;
+  filter: drop-shadow(0 0 5px rgba(244, 212, 155, .72));
+  animation: activity-path-glow 3.6s ease-in-out infinite alternate;
+}
+.activity-art-tracks .activity-footprint-route ellipse {
+  filter: drop-shadow(0 1px 1px rgba(25, 43, 43, .55));
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-art-tracks .activity-trail-group--hint .activity-trail {
+    animation: none !important;
+  }
+}
