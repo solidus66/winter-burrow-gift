@@ -3140,3 +3140,129 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
     transform: none;
   }
 }
+
+
+/* Unified navigation buttons for the journey and Steam guide. */
+.story-next,
+.chapter-next,
+.arrival-exterior-copy .arrival-open,
+.steam-guide-next {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 21px;
+  border: 1px solid rgba(228, 182, 111, .48);
+  border-radius: 999px;
+  color: #f2eadb;
+  background: linear-gradient(135deg, rgba(228, 182, 111, .19), rgba(92, 75, 55, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 242, 214, .12), 0 8px 24px rgba(4, 12, 16, .2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font: 600 14px/1.2 var(--sans);
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+
+.story-next { margin-top: 30px; }
+.chapter-next { margin-top: 22px; }
+.arrival-exterior-copy .arrival-open { margin-top: 18px; }
+.steam-guide-next { margin: 28px auto 0; }
+
+.story-next svg,
+.chapter-next svg,
+.arrival-exterior-copy .arrival-open svg,
+.steam-guide-next span {
+  flex: 0 0 auto;
+  color: #e4b66f;
+  transition: transform .22s ease;
+}
+
+.steam-guide-next span {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  font-size: 19px;
+}
+
+.story-next:hover,
+.chapter-next:hover,
+.arrival-exterior-copy .arrival-open:hover,
+.steam-guide-next:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 211, 157, .82);
+  color: #fff7e9;
+  background: linear-gradient(135deg, rgba(228, 182, 111, .28), rgba(105, 83, 57, .3));
+  box-shadow: inset 0 1px 0 rgba(255, 242, 214, .18), 0 12px 30px rgba(4, 12, 16, .28), 0 0 22px rgba(228, 182, 111, .08);
+}
+
+.story-next:hover svg,
+.chapter-next:hover svg,
+.arrival-exterior-copy .arrival-open:hover svg,
+.steam-guide-next:hover span {
+  transform: translateY(2px);
+}
+
+.story-next:focus-visible,
+.chapter-next:focus-visible,
+.arrival-exterior-copy .arrival-open:focus-visible,
+.steam-guide-next:focus-visible,
+.steam-download:focus-visible {
+  outline: 2px solid #f0cb8b;
+  outline-offset: 4px;
+}
+
+.chapter-skip {
+  color: rgba(207, 218, 215, .68);
+  text-decoration-color: rgba(207, 218, 215, .3);
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.chapter-skip:hover {
+  color: #e9e1d2;
+  text-decoration-color: rgba(228, 182, 111, .65);
+}
+
+/* The download action is secondary to the guide's section-to-section navigation. */
+.steam-download {
+  min-height: 42px;
+  padding: 11px 16px;
+  border-color: rgba(169, 187, 194, .3);
+  background: rgba(169, 187, 194, .08);
+  font-size: 13px;
+  transition: border-color .22s ease, background .22s ease, transform .22s ease;
+}
+.steam-download:hover {
+  transform: translateY(-1px);
+  border-color: rgba(228, 182, 111, .58);
+  background: rgba(228, 182, 111, .13);
+}
+
+@media (max-width: 700px) {
+  .story-next,
+  .chapter-next,
+  .arrival-exterior-copy .arrival-open,
+  .steam-guide-next {
+    min-height: 46px;
+    padding: 11px 17px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .story-next { margin-top: 18px; }
+  .chapter-next { margin-top: 19px; }
+  .arrival-exterior-copy .arrival-open { margin-top: 17px; }
+  .steam-guide-next { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-next,
+  .chapter-next,
+  .arrival-exterior-copy .arrival-open,
+  .steam-guide-next,
+  .steam-download,
+  .chapter-skip {
+    transition: none;
+  }
+}
