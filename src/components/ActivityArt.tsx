@@ -118,7 +118,7 @@ function Tracks({ id }: { id: string }) {
       </g>
       <Ground snow={snow}/>
       <g className="activity-art-glow">
-        <ellipse cx="704" cy="247" rx="110" ry="72" fill={\`url(#\${glow})\`} filter={\`url(#\${blur})\`} opacity=".55"/>
+        <ellipse cx="704" cy="247" rx="110" ry="72" fill={`url(#${glow})`} filter={`url(#${blur})`} opacity=".55"/>
       </g>
       <g className="activity-art-tracks">
         {trails.map((d, i) => (
@@ -130,7 +130,7 @@ function Tracks({ id }: { id: string }) {
         {prints.map((route, routeIndex) => (
           <g key={routeIndex} className="activity-footprint-route">
             {route.map(([x,y,angle], i) => (
-              <g key={i} transform={\`translate(\${x} \${y}) rotate(\${angle})\`} opacity=".96">
+              <g key={i} transform={`translate(${x} ${y}) rotate(${angle})`} opacity=".96">
                 <ellipse cx="-5.5" cy="0" rx="4.3" ry="7" fill="#f8f6ec"/>
                 <ellipse cx="5.5" cy="0" rx="4.3" ry="7" fill="#f8f6ec"/>
               </g>
