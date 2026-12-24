@@ -94,7 +94,7 @@ export default function ArrivalSection() {
 
   return (
     <>
-      <section className="arrival-exterior" ref={scene} aria-labelledby="arrival-title">
+      <section className="arrival-exterior" id="gift" ref={scene} aria-labelledby="arrival-title">
         <div className="arrival-exterior-backdrop" aria-hidden="true" />
         <div className="arrival-exterior-moon" aria-hidden="true" />
         <div className="parallax-layer arrival-exterior-distant" ref={distant}><ForestLayers layer="distant" /></div>
