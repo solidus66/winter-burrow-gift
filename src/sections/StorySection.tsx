@@ -12,10 +12,28 @@ export default function StorySection() {
   const copy = useRef<HTMLDivElement>(null);
 
   const animateScene = useCallback((element: HTMLElement) => {
-    gsap.to(distant.current, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-    gsap.to(foreground.current, { yPercent: 19, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-    gsap.fromTo(lantern.current, { y: 22, opacity: 0.3 }, { y: -16, opacity: 1, ease: 'none', scrollTrigger: { trigger: element, start: 'top 75%', end: 'center center', scrub: 1 } });
-    gsap.fromTo(copy.current, { y: 34, opacity: 0.35 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: element, start: 'top 70%', end: 'center center', scrub: 1 } });
+    gsap.to(distant.current, {
+      yPercent: 8,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 },
+    });
+    gsap.to(foreground.current, {
+      yPercent: 19,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 },
+    });
+    gsap.fromTo(lantern.current, { y: 22, opacity: 0.3 }, {
+      y: -16,
+      opacity: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top 75%', end: 'center center', scrub: 1 },
+    });
+    gsap.fromTo(copy.current, { y: 34, opacity: 0.35 }, {
+      y: 0,
+      opacity: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top 70%', end: 'center center', scrub: 1 },
+    });
   }, []);
 
   useSceneMotion(scene, animateScene);
