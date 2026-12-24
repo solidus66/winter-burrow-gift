@@ -53,7 +53,7 @@ export default function StorySection() {
     <section className="story-scroll" id="story" ref={scene} aria-labelledby="story-title">
       <div className="story-sticky">
         <div className="story-backdrop" aria-hidden="true" />
-        <div ref={distant}><ForestLayers layer="distant" className="story-forest story-forest--distant" /></div>
+        <div className="parallax-layer" ref={distant}><ForestLayers layer="distant" className="story-forest story-forest--distant" /></div>
         <div className="story-path" aria-hidden="true" />
         <div className="story-footprints" aria-hidden="true">
           <i /><i /><i /><i /><i /><i /><i />
@@ -63,7 +63,7 @@ export default function StorySection() {
           <span className="story-lantern-handle" />
           <span className="story-lantern-frame"><i /></span>
         </div>
-        <div ref={foreground}><ForestLayers layer="foreground" className="story-forest story-forest--foreground" /></div>
+        <div className="parallax-layer" ref={foreground}><ForestLayers layer="foreground" className="story-forest story-forest--foreground" /></div>
         <div className="story-grain" aria-hidden="true" />
 
         <div className="story-glass" ref={copy}>
