@@ -2904,3 +2904,44 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   .interior-fireplace-flame i,.interior-fireplace-flame b,.interior-fireplace-flame span,
   .interior-fireplace-embers i,.interior-tree-light { animation:none !important; }
 }
+
+
+/* Rebalance the cabin set: keep the gift outside the copy panel and separate the fir from the hearth. */
+@media (min-width: 801px) {
+  .arrival-interior .interior-copy {
+    width: min(540px, 42vw);
+  }
+  .arrival-interior .interior-fireplace {
+    left: 5%;
+    width: clamp(180px, 18vw, 240px);
+  }
+  .arrival-interior .interior-christmas-tree {
+    left: 25%;
+    width: clamp(135px, 14vw, 180px);
+  }
+  .arrival-interior .interior-gift-wrap {
+    left: 42%;
+    width: clamp(150px, 14vw, 190px);
+    height: clamp(145px, 13vw, 180px);
+  }
+}
+@media (max-width: 800px) {
+  .arrival-interior .interior-fireplace {
+    left: 2%;
+    bottom: 6%;
+    width: 125px;
+    height: 155px;
+  }
+  .arrival-interior .interior-christmas-tree {
+    left: 37%;
+    bottom: 9%;
+    width: 95px;
+    height: 190px;
+  }
+  .arrival-interior .interior-gift-wrap {
+    right: 5%;
+    bottom: 9%;
+    width: 125px;
+    height: 120px;
+  }
+}
