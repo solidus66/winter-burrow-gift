@@ -82,7 +82,7 @@ export default function ArrivalSection() {
         <div className="gift-modal-content">
           <div className="gift-modal-kicker"><Sparkles size={14} /> Для тебя</div>
           <h2 id="gift-modal-title">Твоё маленькое<br /><em>зимнее приключение.</em></h2>
-          <p>Твоё маленькое зимнее приключение уже ждёт тебя. Маленький домик среди заснеженного леса, уютные вечера и история, в которую теперь можно отправиться самой.</p>
+          <p>Маленький домик среди заснеженного леса, уютные вечера и история, в которую теперь можно отправиться самой.</p>
           <div className="gift-modal-game">
             <div className="gift-modal-game-mark"><Gift size={19} /></div>
             <div>
