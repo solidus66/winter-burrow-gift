@@ -16,7 +16,7 @@ a { color: inherit; }
 
 .hero-scroll {
   position: relative;
-  height: 205svh;
+  height: 185svh;
   background: var(--night-900);
 }
 .hero-sticky {
@@ -1884,5 +1884,24 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   .epilogue-workshop {
     width: 205px;
     height: 170px;
+  }
+}
+
+
+/* Gift lid: hinge at the rear edge, opening away from the viewer. */
+.gift-modal-lid {
+  transform-origin: 50% 0%;
+  animation: gift-lid-open 1.05s .42s cubic-bezier(.2,.75,.2,1) both;
+}
+
+@keyframes gift-lid-open {
+  0% { transform: rotateX(0deg) translateY(0) translateZ(0); }
+  55%, 100% { transform: rotateX(-112deg) translateY(-12px) translateZ(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-modal-lid {
+    animation: none;
+    transform: rotateX(-112deg) translateY(-12px) translateZ(-10px);
   }
 }
