@@ -3466,3 +3466,9 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 /* Snow banks sit behind the workshop illustration instead of washing over its walls. */
 .epilogue-snow { z-index: 0; }
 .epilogue-workshop { z-index: 2; }
+
+
+/* Nudge the desktop fir toward the lantern so the branch visibly grows from its crown. */
+@media (min-width: 701px) {
+  .story-lantern-tree { left: 9%; }
+}
