@@ -1,0 +1,47 @@
+/* Interlude: optional forest activities. */
+.activities-section {
+  position: relative; overflow: hidden; padding: clamp(92px, 11vw, 150px) 24px;
+  background: radial-gradient(ellipse at 78% 12%, rgba(176,199,196,.1), transparent 34%), linear-gradient(180deg,#172832,#1b3038 48%,#14232b);
+}
+.activities-section::before, .activities-section::after {
+  content: ''; position: absolute; pointer-events: none; border-radius: 50%; filter: blur(2px);
+}
+.activities-section::before { width: 440px; height: 440px; top: -240px; left: -150px; background: radial-gradient(circle,rgba(190,211,208,.1),transparent 68%); }
+.activities-section::after { width: 500px; height: 500px; right: -230px; bottom: -280px; background: radial-gradient(circle,rgba(228,182,111,.08),transparent 68%); }
+.activities-inner { position: relative; z-index: 1; width: min(1120px,100%); margin: 0 auto; }
+.activities-heading { max-width: 620px; margin: 0 auto 54px; text-align: center; }
+.activities-kicker,.steam-guide-kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--lantern); font-size: 11px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+.activities-heading h2,.steam-guide-heading h2 { margin: 20px 0 15px; color: var(--snow); font: 400 clamp(48px,6.5vw,78px)/.9 var(--serif); letter-spacing: -.045em; }
+.activities-heading h2 em,.steam-guide-heading h2 em { color: var(--lantern); font-weight: 500; }
+.activities-heading > p,.steam-guide-heading > p { max-width: 500px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.activities-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.activity-card {
+  min-height: 330px; padding: 25px 24px 21px; border: 1px solid rgba(224,237,238,.15); border-radius: 5px 22px 5px 22px;
+  background: linear-gradient(145deg,rgba(224,237,238,.075),rgba(12,25,32,.34)); box-shadow: 0 22px 55px rgba(0,0,0,.12); backdrop-filter: blur(12px);
+}
+.activity-card-top { display: flex; align-items: center; justify-content: space-between; }
+.activity-icon { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid rgba(228,182,111,.25); border-radius: 50%; color: var(--lantern); background: rgba(228,182,111,.07); }
+.activity-count { color: rgba(233,225,210,.56); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.activity-card h3 { margin: 21px 0 8px; color: var(--snow); font: 500 29px/1 var(--serif); }
+.activity-card > p { min-height: 48px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.firefly-field { display: flex; justify-content: space-between; align-items: center; min-height: 72px; margin: 8px 0 0; padding: 0 9px; }
+.firefly { display: grid; place-items: center; width: 34px; height: 44px; border: 0; background: transparent; cursor: pointer; }
+.firefly i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #e4b66f; box-shadow: 0 0 8px 3px rgba(228,182,111,.38); opacity: .48; transition: transform .25s,opacity .25s,box-shadow .25s; }
+.firefly:nth-child(2) { transform: translateY(13px); }.firefly:nth-child(3) { transform: translateY(-10px); }.firefly:nth-child(4) { transform: translateY(8px); }
+.firefly:hover i,.firefly.is-found i { opacity: 1; transform: scale(1.7); box-shadow: 0 0 18px 7px rgba(228,182,111,.6); }
+.firefly.is-found { cursor: default; }
+.activity-status { min-height: 18px; margin-top: 7px; color: rgba(233,225,210,.52); font: 17px var(--hand); }
+.tracks-field { display: flex; align-items: center; justify-content: space-around; min-height: 72px; margin-top: 8px; }
+.track-mark { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 50%; color: rgba(210,225,222,.62); background: rgba(200,218,216,.055); cursor: pointer; transition: .2s; }
+.track-mark:nth-child(2) { transform: translateY(10px) rotate(12deg); }.track-mark:nth-child(3) { transform: translateY(-8px) rotate(-12deg); }
+.track-mark:hover,.track-mark.is-found { color: var(--lantern); border-color: rgba(228,182,111,.32); background: rgba(228,182,111,.1); }
+.track-mark.is-found { cursor: default; }
+.wish-form { display: grid; gap: 9px; margin-top: 12px; }
+.wish-form textarea { width: 100%; min-height: 66px; resize: vertical; padding: 10px 12px; border: 1px solid rgba(224,237,238,.17); border-radius: 4px 12px 4px 12px; outline: none; color: var(--snow); background: rgba(6,17,23,.3); font: 12px/1.5 var(--sans); }
+.wish-form textarea:focus { border-color: rgba(228,182,111,.55); }.wish-form textarea::placeholder { color: rgba(233,225,210,.36); }
+.wish-form button,.wish-saved button { justify-self: start; padding: 8px 12px; border: 1px solid rgba(228,182,111,.28); border-radius: 999px; color: var(--snow); background: rgba(228,182,111,.09); font: 600 10px var(--sans); cursor: pointer; }
+.wish-form button:disabled { opacity: .35; cursor: default; }
+.wish-saved { display: grid; gap: 5px; margin-top: 12px; color: var(--muted); font-size: 10px; }.wish-saved strong { color: var(--lantern); font: 20px var(--hand); overflow-wrap: anywhere; }
+.activities-outro { margin-top: 52px; color: rgba(233,225,210,.62); font: 22px var(--hand); text-align: center; }
+.activities-next,.steam-guide-next { display: flex; align-items: center; justify-content: center; gap: 12px; width: fit-content; margin: 16px auto 0; color: var(--lantern); font-size: 12px; text-decoration: none; }
+.activities-next span,.steam-guide-next span { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid rgba(228,182,111,.28); border-radius: 50%; }
