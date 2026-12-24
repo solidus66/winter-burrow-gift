@@ -100,7 +100,6 @@ export default function HeroScene() {
           </a>
         </div>
 
-        <div className="scroll-hint"><span /> Прокрути немного вниз</div>
         <div className="glass-note"><b /> В лесу сегодня тихо</div>
         <div className="scene-caption">24 декабря · где-то среди елей</div>
       </div>
