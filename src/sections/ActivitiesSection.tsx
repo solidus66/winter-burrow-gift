@@ -1,101 +1,128 @@
 import { useState } from 'react';
-import { Check, Footprints, Snowflake, Sparkles } from 'lucide-react';
+import { ArrowDown, Footprints, Sparkles, Snowflake } from 'lucide-react';
 
 const lights = [0, 1, 2, 3, 4];
-const tracks = [2, 0, 1];
+const tracks = [0, 1, 2];
+const correctTrack = 1;
 
 export default function ActivitiesSection() {
   const [foundLights, setFoundLights] = useState<number[]>([]);
-  const [foundTracks, setFoundTracks] = useState<number[]>([]);
+  const [selectedTrack, setSelectedTrack] = useState<number | null>(null);
   const [wish, setWish] = useState('');
   const [wishSaved, setWishSaved] = useState(false);
 
-  const toggleLight = (light: number) => {
+  const findLight = (light: number) => {
     setFoundLights((current) => current.includes(light) ? current : [...current, light]);
   };
-  const tapTrack = (track: number) => {
-    setFoundTracks((current) => current.includes(track) ? current : [...current, track]);
-  };
+
+  const chooseTrack = (track: number) => setSelectedTrack(track);
 
   return (
-    <section className="activities-section" id="activities" aria-labelledby="activities-title">
-      <div className="activities-inner">
-        <div className="activities-heading">
-          <div className="activities-kicker"><Sparkles size={15} /> Небольшая остановка</div>
-          <h2 id="activities-title">Лес приготовил<br /><em>пару секретов</em></h2>
-          <p>Перед тем как заглянуть в домик, можно немного осмотреться. Здесь нет спешки и обязательных заданий.</p>
+    <div className="journey-chapters" id="activities">
+      <section className="journey-chapter journey-chapter--lights" aria-labelledby="lights-title">
+        <div className="chapter-art chapter-art--lights" aria-hidden="true">
+          <div className="chapter-art-moon" />
+          <div className="chapter-pines"><i /><i /><i /><i /><i /></div>
+          <div className="chapter-snowbank" />
+          <div className="chapter-lantern-large"><span /></div>
+          <div className="chapter-fireflies"><i /><i /><i /><i /><i /><i /><i /></div>
         </div>
-
-        <div className="activities-grid">
-          <article className="activity-card activity-card--lights">
-            <div className="activity-card-top">
-              <span className="activity-icon"><Snowflake size={19} /></span>
-              <span className="activity-count">{foundLights.length} / 5</span>
-            </div>
-            <h3>Огоньки в снегу</h3>
-            <p>В сумерках затерялись пять маленьких огоньков. Найди их все.</p>
-            <div className="firefly-field" aria-label="Пять огоньков">
+        <div className="chapter-copy">
+          <div className="chapter-kicker"><Snowflake size={16} /> Глава вторая · Потерянные огоньки</div>
+          <h2 id="lights-title">Потерянные<br /><em>огоньки</em></h2>
+          <div className="chapter-story">
+            <p>Пока ты шла по лесной тропинке, впереди послышался тихий звон. На снегу мерцали маленькие золотистые искры.</p>
+            <p>Кажется, кто-то обронил их по дороге к домику. Без этих огоньков лесная тропинка станет совсем тёмной, а дорогу домой будет непросто найти.</p>
+            <p>Может, соберём их, пока они не скрылись под свежим снегом?</p>
+          </div>
+          <div className="light-game">
+            <div className="chapter-game-heading"><span>Найдено огоньков</span><strong>{foundLights.length} / 5</strong></div>
+            <div className="light-game-field" aria-label="Найди пять огоньков">
               {lights.map((light) => (
-                <button
-                  className={`firefly ${foundLights.includes(light) ? 'is-found' : ''}`}
-                  key={light}
-                  type="button"
-                  onClick={() => toggleLight(light)}
-                  aria-label={foundLights.includes(light) ? 'Огонёк найден' : 'Найти огонёк'}
-                  disabled={foundLights.includes(light)}
-                >
+                <button key={light} type="button" className={'hidden-light hidden-light--' + light + (foundLights.includes(light) ? ' is-found' : '')} onClick={() => findLight(light)} disabled={foundLights.includes(light)} aria-label={'Огонёк ' + (light + 1)}>
                   <i />
                 </button>
               ))}
             </div>
-            <div className="activity-status">{foundLights.length === 5 ? 'Все огоньки снова светятся.' : 'Ищи маленькие золотые искры.'}</div>
-          </article>
+            <p className="game-feedback" aria-live="polite">{foundLights.length === 5 ? 'Все пять огоньков снова светятся. Тропинка стала заметнее.' : 'Они спрятались среди снега и веток. Попробуй найти каждый.'}</p>
+          </div>
+          <a className="chapter-next" href="#tracks">Продолжить путь <ArrowDown size={16} /></a>
+          <a className="chapter-skip" href="#tracks">Можно просто идти дальше</a>
+        </div>
+      </section>
 
-          <article className="activity-card activity-card--tracks">
-            <div className="activity-card-top">
-              <span className="activity-icon"><Footprints size={19} /></span>
-              <span className="activity-count">{foundTracks.length} / 3</span>
-            </div>
-            <h3>Чьи это следы?</h3>
-            <p>Кто-то пробежал по тропинке. Проверь три отпечатка.</p>
-            <div className="tracks-field">
-              {tracks.map((track, index) => (
-                <button
-                  className={`track-mark track-mark--${track} ${foundTracks.includes(track) ? 'is-found' : ''}`}
-                  key={track}
-                  type="button"
-                  onClick={() => tapTrack(track)}
-                  disabled={foundTracks.includes(track)}
-                  aria-label={`След ${index + 1}`}
-                >
-                  <Footprints size={24} strokeWidth={1.4} />
+      <section className="journey-chapter journey-chapter--tracks" id="tracks" aria-labelledby="tracks-title">
+        <div className="chapter-art chapter-art--tracks" aria-hidden="true">
+          <div className="track-art-tree track-art-tree--one" />
+          <div className="track-art-tree track-art-tree--two" />
+          <div className="track-art-tree track-art-tree--three" />
+          <div className="track-path track-path--left" />
+          <div className="track-path track-path--middle" />
+          <div className="track-path track-path--right" />
+          <div className="track-cabin"><span /></div>
+          <div className="track-art-snow" />
+        </div>
+        <div className="chapter-copy">
+          <div className="chapter-kicker"><Footprints size={16} /> Глава третья · Таинственные следы</div>
+          <h2 id="tracks-title">Таинственные<br /><em>следы</em></h2>
+          <div className="chapter-story">
+            <p>Освещённая тропинка привела тебя к небольшой поляне. На свежем снегу виднеются несколько цепочек следов. Кто-то совсем недавно пробегал здесь.</p>
+            <p>Следы разбегаются в разные стороны, петляют между деревьями и теряются среди сугробов. Но одна из дорожек, кажется, ведёт к едва заметному отсюда уютному домику.</p>
+            <p>Как думаешь, может, проследуем по ней?</p>
+          </div>
+          <div className="track-game">
+            <div className="chapter-game-heading"><span>Выбери дорожку к домику</span><strong>3 пути</strong></div>
+            <div className="track-choices">
+              {tracks.map((track) => (
+                <button key={track} type="button" className={'track-choice track-choice--' + track + (selectedTrack === track ? ' is-selected' : '') + (selectedTrack === track && track === correctTrack ? ' is-correct' : '')} onClick={() => chooseTrack(track)} aria-pressed={selectedTrack === track}>
+                  <span className="track-choice-number">0{track + 1}</span>
+                  <Footprints size={26} strokeWidth={1.5} />
+                  <span>{['Левая тропинка', 'Средняя тропинка', 'Правая тропинка'][track]}</span>
                 </button>
               ))}
             </div>
-            <div className="activity-status">{foundTracks.length === 3 ? 'Следы ведут прямо к домику.' : 'Кажется, следы совсем свежие.'}</div>
-          </article>
+            <p className="game-feedback" aria-live="polite">{selectedTrack === correctTrack ? 'Верно. Следы привели прямо к уютному домику.' : selectedTrack !== null ? 'Похоже, эта дорожка уводит в сторону. Попробуем другую?' : 'Три цепочки следов расходятся по поляне.'}</p>
+          </div>
+          <a className="chapter-next" href="#wish">Пойти дальше <ArrowDown size={16} /></a>
+          <a className="chapter-skip" href="#wish">Можно не разгадывать и идти дальше</a>
+        </div>
+      </section>
 
-          <article className="activity-card activity-card--wish">
-            <div className="activity-card-top">
-              <span className="activity-icon"><Sparkles size={19} /></span>
-              <span className="activity-count">по желанию</span>
-            </div>
-            <h3>Оставь желание</h3>
-            <p>У леса хорошая память. Можно доверить ему одно маленькое желание.</p>
+      <section className="journey-chapter journey-chapter--wish" id="wish" aria-labelledby="wish-title">
+        <div className="chapter-art chapter-art--wish" aria-hidden="true">
+          <div className="wish-art-window"><span /></div>
+          <div className="wish-art-fireplace"><i /></div>
+          <div className="wish-art-note"><span>✦</span></div>
+          <div className="wish-art-snow" />
+        </div>
+        <div className="chapter-copy">
+          <div className="chapter-kicker"><Sparkles size={16} /> Глава четвёртая · Желание под снегом</div>
+          <h2 id="wish-title">Желание<br /><em>под снегом</em></h2>
+          <div className="chapter-story">
+            <p>Кажется, мы почти добрались. Совсем рядом виднеется уютный домик, из трубы поднимается тонкая струйка дыма, а в окнах мерцает тёплый свет.</p>
+            <p>Перед самым порогом ты замечаешь маленькую записку. Она почти скрылась под снегом. На ней написано, что зимний лес умеет хранить самые заветные желания.</p>
+            <p>Может, оставим ему одно?</p>
+          </div>
+          <div className="wish-game">
             {wishSaved ? (
-              <div className="wish-saved"><span>Записано на снежинке</span><strong>{wish}</strong><button type="button" onClick={() => setWishSaved(false)}>Изменить</button></div>
+              <div className="wish-confirmation" aria-live="polite">
+                <span>Желание доверено зимнему лесу</span>
+                <strong>{wish}</strong>
+                <button type="button" onClick={() => setWishSaved(false)}>Изменить записку</button>
+              </div>
             ) : (
-              <form className="wish-form" onSubmit={(event) => { event.preventDefault(); if (wish.trim()) setWishSaved(true); }}>
-                <textarea value={wish} onChange={(event) => setWish(event.target.value)} maxLength={120} placeholder="Пусть этой зимой..." aria-label="Твоё желание" />
-                <button type="submit" disabled={!wish.trim()}>Сохранить желание</button>
+              <form className="wish-note-form" onSubmit={(event) => { event.preventDefault(); if (wish.trim()) setWishSaved(true); }}>
+                <label htmlFor="winter-wish">Запиши желание на маленькой записке</label>
+                <textarea id="winter-wish" value={wish} onChange={(event) => setWish(event.target.value)} maxLength={180} placeholder="Пусть этой зимой..." />
+                <button type="submit" disabled={!wish.trim()}>Оставить желание</button>
               </form>
             )}
-            <div className="activity-status">Это останется только на этой странице.</div>
-          </article>
+            <p className="game-feedback">Это останется только на этой странице.</p>
+          </div>
+          <a className="chapter-next" href="#gift">Подойти к домику <ArrowDown size={16} /></a>
+          <a className="chapter-skip" href="#gift">Можно оставить записку пустой</a>
         </div>
-        <div className="activities-outro">Когда будешь готова, огонёк покажет дорогу дальше.</div>
-        <a className="activities-next" href="#gift">Идём к домику <span>↓</span></a>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
