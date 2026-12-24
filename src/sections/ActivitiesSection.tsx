@@ -5,7 +5,7 @@ import ActivityArt from '../components/ActivityArt';
 const lights = [0, 1, 2, 3, 4];
 const tracks = [0, 1, 2, 3, 4];
 const correctTrack = 3;
-const trackNames = ['Левая тропинка', 'Тропа у ёлки', 'Средняя тропинка', 'Тропа к домику', 'Правая тропинка'];
+const trackNames = ['Вариант первый', 'Вариант второй', 'Вариант третий', 'Вариант четвёртый', 'Вариант пятый'];
 
 export default function ActivitiesSection() {
   const [foundLights, setFoundLights] = useState<number[]>([]);
@@ -55,10 +55,10 @@ export default function ActivitiesSection() {
           <div className="chapter-story">
             <p>Освещённая тропинка привела тебя к небольшой поляне. На свежем снегу виднеются несколько цепочек следов. Кто-то совсем недавно пробегал здесь.</p>
             <p>Следы разбегаются в разные стороны, петляют между деревьями и теряются среди сугробов. Но одна из дорожек, кажется, ведёт к едва заметному отсюда уютному домику.</p>
-            <p>Как думаешь, может, проследуем по ней?</p>
+            <p>Как думаешь, какая тропа приведёт тебя к домику?</p>
           </div>
           <div className="track-game">
-            <div className="chapter-game-heading"><span>Выбери дорожку к домику</span><strong>5 дорожек</strong></div>
+            <div className="chapter-game-heading"><span>Выбери тропу к домику</span><strong>5 дорожек</strong></div>
             <div className="track-choices">
               {tracks.map((track) => (
                 <button key={track} type="button" className={'track-choice track-choice--' + track + (selectedTrack === track ? ' is-selected' : '') + (selectedTrack === track && track === correctTrack ? ' is-correct' : '')} onClick={() => chooseTrack(track)} disabled={selectedTrack === correctTrack} aria-pressed={selectedTrack === track}>
@@ -68,7 +68,7 @@ export default function ActivitiesSection() {
                 </button>
               ))}
             </div>
-            <p className="game-feedback" aria-live="polite">{selectedTrack === correctTrack ? 'Верно. Следы привели прямо к уютному домику.' : selectedTrack !== null ? 'Похоже, эта дорожка уводит в сторону. Попробуем другую?' : 'Пять цепочек следов переплетаются на поляне. Только одна ведёт к домику.'}</p>
+            <p className="game-feedback" aria-live="polite">{selectedTrack === correctTrack ? 'Верно. Эта тропа привела тебя прямо к уютному домику.' : selectedTrack !== null ? 'Похоже, эта тропа уводит в сторону. Попробуем другую?' : 'Пять цепочек следов переплетаются на поляне. Только одна тропа ведёт к домику.'}</p>
           </div>
           <a className="chapter-next" href="#wish">Пойти дальше <ArrowDown size={16} /></a>
           <a className="chapter-skip" href="#wish">Можно не разгадывать и идти дальше</a>
