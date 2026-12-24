@@ -59,9 +59,13 @@ export default function StorySection() {
           <i /><i /><i /><i /><i /><i /><i />
         </div>
         <div className="story-lantern-glow" aria-hidden="true" />
-        <div className="story-lantern" ref={lantern} aria-hidden="true">
-          <span className="story-lantern-handle" />
-          <span className="story-lantern-frame"><i /></span>
+        <div className="story-lantern-hanging" aria-hidden="true">
+          <span className="story-lantern-branch" />
+          <span className="story-lantern-hook" />
+          <div className="story-lantern" ref={lantern}>
+            <span className="story-lantern-handle" />
+            <span className="story-lantern-frame"><i /></span>
+          </div>
         </div>
         <div className="parallax-layer" ref={foreground}><ForestLayers layer="foreground" className="story-forest story-forest--foreground" /></div>
         <div className="story-grain" aria-hidden="true" />
