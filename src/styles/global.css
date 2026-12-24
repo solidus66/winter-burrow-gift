@@ -2515,3 +2515,98 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 @media (prefers-reduced-motion: reduce) {
   .mouse-character,.mouse-lantern i { animation: none; }
 }
+
+
+/* Anchor the chapter lantern to a visible snowy branch. */
+.story-lantern-hanging {
+  position: absolute;
+  z-index: 4;
+  left: calc(53% + 89px);
+  top: 37%;
+  width: 26px;
+  height: 54px;
+  pointer-events: none;
+}
+.story-lantern-branch {
+  position: absolute;
+  left: -104px;
+  top: -29px;
+  width: 119px;
+  height: 11px;
+  border-radius: 100% 12px 12px 20%;
+  transform: rotate(5deg);
+  transform-origin: right center;
+  background: linear-gradient(180deg, #80694f, #4c4035 65%, #342f2b);
+  box-shadow: 0 3px 4px rgba(0,0,0,.28);
+}
+.story-lantern-branch::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 7px;
+  top: -5px;
+  height: 7px;
+  border-radius: 100%;
+  background: linear-gradient(90deg, rgba(229,236,225,.9), rgba(229,236,225,.4));
+  transform: rotate(-2deg);
+}
+.story-lantern-branch::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: -15px;
+  width: 37px;
+  height: 17px;
+  border-top: 5px solid #62503e;
+  border-radius: 50% 0 0;
+  transform: rotate(-28deg);
+}
+.story-lantern-hook {
+  position: absolute;
+  left: 10px;
+  top: -24px;
+  width: 7px;
+  height: 25px;
+  border-right: 2px solid #b99560;
+  border-bottom: 2px solid #b99560;
+  border-radius: 0 0 7px;
+}
+.story-lantern-hanging .story-lantern {
+  left: 0;
+  top: 0;
+}
+.story-lantern-hanging .story-lantern-handle {
+  border-color: #b99560;
+}
+.story-lantern-hanging .story-lantern-frame {
+  box-shadow: inset 0 0 0 1px rgba(255,230,174,.22), 0 4px 9px rgba(0,0,0,.3);
+}
+
+/* The trail illustration is drawn over the snow, with five routes crossing. */
+.activity-art-tracks .activity-trail {
+  fill: none;
+  stroke: rgba(245,243,231,.78);
+  stroke-width: 5;
+  stroke-dasharray: 2 15;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px rgba(34,48,48,.25));
+}
+.activity-art-tracks .activity-trail:nth-child(2n) {
+  stroke: rgba(232,237,226,.66);
+  stroke-width: 4;
+}
+.activity-art-tracks .activity-trail--hint {
+  stroke: rgba(246,218,165,.82);
+  stroke-width: 5.5;
+  animation: activity-path-glow 3.6s ease-in-out infinite alternate;
+}
+.track-choices {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 700px) {
+  .track-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .story-lantern-hanging { left: calc(53% + 55px); top: 34%; transform: scale(.82); transform-origin: top left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-art-tracks .activity-trail--hint { animation: none; }
+}
