@@ -58,6 +58,7 @@ export default function StorySection() {
         <div className="story-footprints" aria-hidden="true">
           <i /><i /><i /><i /><i /><i /><i />
         </div>
+        <div className="story-lantern-tree" aria-hidden="true"><span className="story-lantern-tree-snow" /></div>
         <div className="story-lantern-glow" aria-hidden="true" />
         <div className="story-lantern-hanging" aria-hidden="true">
           <span className="story-lantern-branch" />

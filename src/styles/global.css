@@ -3266,3 +3266,58 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
     transition: none;
   }
 }
+
+
+/* Give the hanging lantern a physical setting: a tall snow-dusted fir at the edge of the scene. */
+.story-lantern-tree {
+  position: absolute;
+  z-index: 3;
+  top: -9%;
+  right: -5%;
+  width: min(43vw, 650px);
+  height: 118%;
+  pointer-events: none;
+  filter: drop-shadow(-18px 12px 20px rgba(3, 12, 16, .34));
+}
+.story-lantern-tree::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, #314a46 0%, #203a37 42%, #142b2e 78%, #102329 100%);
+  clip-path: polygon(76% 0, 84% 10%, 80% 10%, 94% 24%, 87% 23%, 100% 39%, 90% 38%, 98% 52%, 86% 51%, 100% 69%, 83% 67%, 95% 85%, 73% 82%, 83% 100%, 0 100%, 14% 83%, 2% 84%, 18% 66%, 7% 67%, 24% 49%, 13% 50%, 31% 32%, 21% 33%, 43% 13%, 39% 13%);
+}
+.story-lantern-tree-snow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(222, 231, 220, .78), rgba(185, 204, 199, .16) 58%, transparent 76%);
+  clip-path: polygon(76% 0, 84% 10%, 80% 10%, 94% 24%, 87% 23%, 100% 39%, 90% 38%, 98% 52%, 86% 51%, 100% 69%, 83% 67%, 95% 85%, 73% 82%, 83% 100%, 0 100%, 14% 83%, 2% 84%, 18% 66%, 7% 67%, 24% 49%, 13% 50%, 31% 32%, 21% 33%, 43% 13%, 39% 13%);
+  opacity: .48;
+  transform: translate(-2.5%, -1%);
+}
+.story-lantern-tree::after {
+  content: "";
+  position: absolute;
+  left: 43%;
+  bottom: -1%;
+  width: 14%;
+  height: 27%;
+  background: linear-gradient(90deg, #382f29, #6b5945 48%, #302c28);
+  clip-path: polygon(35% 0, 68% 0, 100% 100%, 0 100%);
+  opacity: .8;
+}
+.story-lantern-hanging { z-index: 4; }
+@media (max-width: 700px) {
+  .story-lantern-tree {
+    right: -20%;
+    top: 2%;
+    width: 66vw;
+    height: 103%;
+    opacity: .88;
+  }
+}
+@media (max-width: 420px) {
+  .story-lantern-tree {
+    right: -28%;
+    width: 72vw;
+  }
+}
