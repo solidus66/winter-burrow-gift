@@ -2247,5 +2247,4 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
   height: 100%;
   min-width: 100%;
   min-height: 100%;
-  preserveAspectRatio: xMidYMid slice;
 }
