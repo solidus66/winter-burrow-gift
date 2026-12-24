@@ -43,7 +43,7 @@ export default function SteamGuideSection() {
               <span className="steam-step-number">02</span>
               <div className="steam-step-icon"><LogIn size={20} /></div>
               <h3>Войди в аккаунт</h3>
-              <p>Используй логин и пароль, которые спрятаны на открытке. Они уже ждут тебя.</p>
+              <p>Используй логин и пароль, которые спрятаны на открытке. (Возможно, понадобится СУПЕРсекретное словечко. Его нужно попросить у меня.)</p>
             </div>
             <div className="steam-shot steam-shot--two" aria-label="Скриншот окна входа">
               {steamPhotos[1] ? (
