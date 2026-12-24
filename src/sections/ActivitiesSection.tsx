@@ -74,7 +74,7 @@ export default function ActivitiesSection() {
             <div className="chapter-game-heading"><span>Выбери дорожку к домику</span><strong>3 пути</strong></div>
             <div className="track-choices">
               {tracks.map((track) => (
-                <button key={track} type="button" className={'track-choice track-choice--' + track + (selectedTrack === track ? ' is-selected' : '') + (selectedTrack === track && track === correctTrack ? ' is-correct' : '')} onClick={() => chooseTrack(track)} aria-pressed={selectedTrack === track}>
+                <button key={track} type="button" className={'track-choice track-choice--' + track + (selectedTrack === track ? ' is-selected' : '') + (selectedTrack === track && track === correctTrack ? ' is-correct' : '')} onClick={() => chooseTrack(track)} disabled={selectedTrack === correctTrack} aria-pressed={selectedTrack === track}>
                   <span className="track-choice-number">0{track + 1}</span>
                   <Footprints size={26} strokeWidth={1.5} />
                   <span>{['Левая тропинка', 'Средняя тропинка', 'Правая тропинка'][track]}</span>
