@@ -3474,8 +3474,8 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 }
 
 
-/* Center the Steam download action and the gift-modal continuation beneath their content blocks. */
-.steam-step-copy .steam-download {
+/* Center the Steam guide navigation action; keep the download link in its original inline layout. */
+.steam-guide .steam-guide-next {
   display: flex;
   width: fit-content;
   margin-left: auto;
