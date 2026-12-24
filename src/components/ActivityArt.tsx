@@ -88,20 +88,39 @@ function Lights({ id }: { id: string }) {
 
 function Tracks({ id }: { id: string }) {
   const pine = id + '-pine', snow = id + '-snow', glow = id + '-glow', blur = id + '-blur', wood = id + '-wood', shadow = id + '-shadow';
+  const trails = [
+    'M110 520 C95 465 150 430 185 390 S155 330 105 300',
+    'M270 520 C230 455 325 430 345 370 S280 315 315 265',
+    'M420 520 C500 465 360 425 445 370 S555 310 505 265',
+    'M575 520 C625 455 500 425 555 365 S505 310 460 270',
+    'M790 520 C760 455 650 435 690 385 S780 330 820 290',
+  ];
+  const footprints: [number, number, number][] = [
+    [108,475,-18],[132,440,24],[175,405,-20],[166,365,25],[128,330,-18],
+    [270,475,-20],[280,440,20],[330,405,-22],[348,365,24],[318,320,-18],[315,280,18],
+    [425,480,-22],[465,445,22],[405,410,-18],[430,375,20],[485,335,-22],[510,290,18],
+    [575,475,-18],[605,440,22],[560,405,-22],[550,370,20],[535,330,-18],[495,290,20],
+    [790,475,-20],[755,440,20],[690,410,-18],[705,375,22],[765,335,-20],[815,300,18],
+  ];
   return (
     <>
       <g className="activity-art-back">
         <Pine x={90} y={285} scale={1.45} fill={pine}/><Pine x={810} y={275} scale={1.5} fill={pine}/><Pine x={235} y={270} scale={.95} fill={pine}/><Pine x={700} y={275} scale={.9} fill={pine}/>
         <Cabin x={460} y={185} scale={.78} wood={wood} glow={glow} blur={blur} shadow={shadow}/>
       </g>
-      <g className="activity-art-tracks">
-        <path d="M450 520Q425 430 280 390Q185 360 125 330" fill="none" stroke="#f1f0e5" strokeOpacity=".7" strokeWidth="4" strokeDasharray="2 13" strokeLinecap="round"/>
-        <path d="M450 520Q455 425 455 365Q455 300 460 270" fill="none" stroke="#f3d9a6" strokeOpacity=".9" strokeWidth="5" strokeDasharray="2 13" strokeLinecap="round"/>
-        <path d="M465 520Q535 420 675 390Q760 370 825 320" fill="none" stroke="#f1f0e5" strokeOpacity=".7" strokeWidth="4" strokeDasharray="2 13" strokeLinecap="round"/>
-        {[[410,450],[382,420],[350,395],[295,377],[260,360],[450,445],[455,405],[457,365],[458,325],[490,452],[530,425],[570,410],[620,397],[660,382]].map(([x,y],i)=><g key={i} transform={`translate(${x} ${y}) rotate(-24)`} opacity={i>8?.48:.72}><ellipse cx="-5" cy="0" rx="4" ry="7" fill="#eef0e4"/><ellipse cx="5" cy="0" rx="4" ry="7" fill="#eef0e4"/></g>)}
-      </g>
-      <g className="activity-art-glow"><ellipse cx="460" cy="270" rx="120" ry="95" fill={`url(#${glow})`} filter={`url(#${blur})`}/></g>
       <Ground snow={snow}/>
+      <g className="activity-art-glow"><ellipse cx="460" cy="270" rx="120" ry="95" fill={`url(#${glow})`} filter={`url(#${blur})`}/></g>
+      <g className="activity-art-tracks">
+        {trails.map((d, i) => (
+          <path key={i} d={d} className={i === 3 ? 'activity-trail activity-trail--hint' : 'activity-trail'} />
+        ))}
+        {footprints.map(([x,y,angle], i) => (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${angle})`} opacity=".82">
+            <ellipse cx="-5" cy="0" rx="4.5" ry="7.5" fill="#f3f1e7"/>
+            <ellipse cx="5" cy="0" rx="4.5" ry="7.5" fill="#f3f1e7"/>
+          </g>
+        ))}
+      </g>
     </>
   );
 }
