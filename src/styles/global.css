@@ -967,3 +967,110 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
     bottom: 104px;
   }
 }
+
+
+/* Chapter three: arriving at the warm house and opening the present. */
+.arrival-scroll { position: relative; height: 190svh; background: #0d171e; }
+.arrival-sticky {
+  position: sticky; top: 0; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #1d3039 0%, #172832 54%, #101a22 100%);
+}
+.arrival-backdrop {
+  position: absolute; z-index: -2; inset: 0;
+  background: radial-gradient(ellipse at 74% 40%, rgba(229,183,117,.2), transparent 30%), radial-gradient(ellipse at 28% 16%, rgba(158,187,190,.12), transparent 46%), linear-gradient(180deg, rgba(13,24,31,.05), rgba(8,17,23,.42));
+}
+.arrival-moon {
+  position: absolute; top: 9%; right: 21%; width: clamp(72px,9vw,124px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, rgba(239,239,220,.8), rgba(190,207,197,.4) 45%, transparent 72%);
+  filter: drop-shadow(0 0 34px rgba(209,224,211,.2));
+}
+.arrival-forest-distant { z-index: 0; opacity: .48; }
+.arrival-forest-foreground { z-index: 5; opacity: .96; }
+.arrival-cabin { z-index: 2; right: 13%; bottom: 17%; width: clamp(230px,31vw,410px); height: clamp(185px,25vw,320px); transform: scale(1.05); transform-origin: center bottom; }
+.arrival-cabin .cabin-wall {
+  background: repeating-linear-gradient(0deg,transparent 0 27px,rgba(19,25,26,.22) 28px 30px), linear-gradient(110deg,#987455,#6e503c 58%,#4b3b31);
+}
+.arrival-cabin .cabin-window { box-shadow: 0 0 34px rgba(236,178,101,.9), inset 0 0 14px rgba(255,242,197,.8); }
+.arrival-lantern-glow {
+  position: absolute; z-index: 1; right: 18%; bottom: 12%; width: min(52vw,660px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle,rgba(235,177,103,.23),rgba(235,177,103,.08) 38%,transparent 70%); filter: blur(20px); pointer-events: none;
+}
+.arrival-snow-path {
+  position: absolute; z-index: 3; left: 39%; bottom: -34%; width: 35%; height: 78%; border-radius: 50% 50% 0 0;
+  transform: rotate(-17deg); background: linear-gradient(180deg,rgba(222,231,220,.32),rgba(171,194,192,.12) 48%,transparent 76%); filter: blur(9px);
+}
+.arrival-copy {
+  position: absolute; z-index: 9; top: 50%; left: max(7vw,calc((100vw - var(--content-width))/2)); width: min(470px,42vw);
+  padding: clamp(28px,4vw,48px); border: 1px solid rgba(224,237,238,.2); border-radius: 4px 28px 4px 28px;
+  background: linear-gradient(135deg,rgba(20,35,43,.76),rgba(20,35,43,.48)); backdrop-filter: blur(22px);
+  box-shadow: 0 32px 90px rgba(0,0,0,.28); transform: translateY(-50%);
+}
+.arrival-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--ice-300); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.arrival-copy h2 { margin: 24px 0 16px; font-family: var(--serif); font-size: clamp(58px,7vw,92px); font-weight: 400; letter-spacing: -.05em; line-height: .82; }
+.arrival-copy h2 em { color: var(--lantern); font-weight: 500; }
+.arrival-copy > p { max-width: 360px; margin: 22px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.arrival-open {
+  display: inline-flex; align-items: center; gap: 13px; margin-top: 25px; padding: 14px 19px;
+  border: 1px solid rgba(228,182,111,.42); border-radius: 999px; color: var(--snow); background: rgba(228,182,111,.11);
+  font: 600 14px var(--sans); cursor: pointer; transition: background .25s,border-color .25s,transform .25s;
+}
+.arrival-open:hover { transform: translateY(-2px); border-color: rgba(228,182,111,.8); background: rgba(228,182,111,.19); }
+.arrival-open svg { color: var(--lantern); }
+.arrival-reveal { display: none; margin-top: 0; opacity: 0; }
+.arrival-reveal.is-open { display: grid; margin-top: 25px; opacity: 1; animation: arrival-reveal-in .35s ease both; }
+@keyframes arrival-reveal-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.arrival-reveal-label { color: var(--ice-300); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.arrival-reveal strong { margin-top: 5px; color: var(--snow); font: 500 34px var(--serif); }
+.arrival-reveal-detail { max-width: 340px; margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.arrival-reveal a { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-top: 14px; color: var(--lantern); font-size: 13px; text-decoration: none; }
+.arrival-account-note { margin-top: 9px; color: rgba(233,225,210,.55); font-size: 11px; }
+.arrival-gift-art { position: absolute; z-index: 6; right: 15%; bottom: 15%; width: clamp(150px,20vw,250px); aspect-ratio: 1.1; filter: drop-shadow(0 24px 24px rgba(0,0,0,.32)); pointer-events: none; }
+.arrival-gift-halo { position: absolute; inset: -35%; border-radius: 50%; background: radial-gradient(circle,rgba(235,183,115,.24),transparent 68%); filter: blur(14px); }
+.arrival-gift-box {
+  position: absolute; left: 10%; right: 10%; bottom: 7%; height: 62%; border: 1px solid rgba(255,225,183,.28); border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(125deg,#9b624c,#714535 62%,#58382f); box-shadow: inset 12px 0 24px rgba(255,220,174,.08),inset -12px 0 24px rgba(24,13,10,.2);
+}
+.arrival-gift-lid { position: absolute; left: -5%; top: -13%; width: 110%; height: 18%; border: 1px solid rgba(255,225,183,.32); border-radius: 4px; background: linear-gradient(100deg,#b27b59,#8b5a43); }
+.arrival-gift-ribbon { position: absolute; background: linear-gradient(90deg,#d7b477,#f0d39a,#b99560); box-shadow: 0 0 12px rgba(228,182,111,.18); }
+.arrival-gift-ribbon--vertical { top: -13%; bottom: 0; left: 43%; width: 14%; }
+.arrival-gift-ribbon--horizontal { left: 0; right: 0; top: 44%; height: 13%; }
+.arrival-gift-bow { position: absolute; z-index: 2; top: -39%; width: 34%; height: 29%; border: 9px solid #d6b273; border-radius: 70% 70% 12% 70%; filter: drop-shadow(0 4px 5px rgba(0,0,0,.18)); }
+.arrival-gift-bow--left { left: 23%; transform: rotate(22deg); }
+.arrival-gift-bow--right { right: 23%; transform: scaleX(-1) rotate(22deg); }
+.arrival-gift-snow { position: absolute; z-index: 3; height: 9px; border-radius: 50%; background: rgba(231,237,225,.82); filter: blur(2px); }
+.arrival-gift-snow--one { left: 0; bottom: 4%; width: 35%; transform: rotate(-8deg); }
+.arrival-gift-snow--two { right: -3%; bottom: 2%; width: 30%; transform: rotate(9deg); }
+.arrival-footnote { position: absolute; z-index: 9; right: 5vw; bottom: 8%; max-width: 230px; color: rgba(233,225,210,.72); font: 22px/1.05 var(--hand); text-align: right; transform: rotate(-4deg); }
+.arrival-caption { position: absolute; z-index: 9; left: 28px; bottom: 25px; color: rgba(224,237,239,.43); font: 19px var(--hand); }
+@media (max-width: 700px) {
+  .arrival-scroll { height: 175svh; }
+  .arrival-sticky { min-height: 0; }
+  .arrival-moon { top: 7%; right: 13%; width: 76px; }
+  .arrival-cabin { right: -2%; bottom: 17%; width: 225px; height: 180px; }
+  .arrival-lantern-glow { right: -5%; bottom: 5%; width: 90vw; }
+  .arrival-copy { top: 7%; left: 18px; width: calc(100% - 36px); padding: 25px 23px; transform: none; }
+  .arrival-copy h2 { margin: 16px 0 10px; font-size: clamp(51px,13vw,66px); }
+  .arrival-copy > p { margin-top: 13px; font-size: 14px; line-height: 1.65; }
+  .arrival-open { margin-top: 17px; padding: 13px 17px; }
+  .arrival-reveal.is-open { margin-top: 17px; }
+  .arrival-reveal strong { font-size: 30px; }
+  .arrival-gift-art { right: 13%; bottom: 10%; width: 145px; }
+  .arrival-footnote { right: 18px; bottom: 4%; max-width: 155px; font-size: 19px; }
+  .arrival-caption { left: 16px; bottom: 17px; font-size: 16px; }
+}
+@media (max-width: 390px) {
+  .arrival-copy { top: 5%; padding: 22px 19px; }
+  .arrival-copy h2 { font-size: clamp(47px,12.5vw,58px); }
+  .arrival-copy > p { font-size: 13px; }
+  .arrival-gift-art { right: 9%; bottom: 9%; width: 130px; }
+  .arrival-footnote { max-width: 138px; font-size: 17px; }
+}
+@media (max-height: 720px) and (max-width: 700px) {
+  .arrival-copy { top: 3%; padding: 18px 20px; }
+  .arrival-copy h2 { margin: 12px 0 8px; font-size: 48px; }
+  .arrival-copy > p { margin-top: 10px; font-size: 13px; }
+  .arrival-open { margin-top: 12px; }
+  .arrival-gift-art { bottom: 5%; width: 112px; }
+  .arrival-footnote { bottom: 2%; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .arrival-reveal.is-open { animation: none; } }
