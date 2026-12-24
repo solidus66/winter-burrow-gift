@@ -14,6 +14,22 @@ function Pine({ x, y, scale = 1, fill }: { x: number; y: number; scale?: number;
   );
 }
 
+function ChristmasTree({ x, y, scale = 1, fill }: { x: number; y: number; scale?: number; fill: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path d="M0 0 L-7 130 L7 130Z" fill="#382f29" />
+      <path d="M0 -118 C-17 -88 -25 -67 -42 -43 C-27 -48 -23 -40 -56 -6 C-34 -12 -24 -8 -68 34 C-42 28 -24 34 -78 72 C-40 68 -19 78 0 84 C19 78 40 68 78 72 C24 34 42 28 68 34 C24 -8 34 -12 56 -6 C23 -40 27 -48 42 -43 C25 -67 17 -88 0 -118Z" fill={`url(#${fill})`} />
+      <path d="M-39 -42Q-10 -52 0 -91Q9 -52 40 -42M-55 1Q-14 -7 0 -47Q14 -7 55 1M-64 42Q-20 34 0 -5Q20 34 64 42" fill="none" stroke="#dce6d9" strokeOpacity=".58" strokeWidth="5" strokeLinecap="round" />
+      <path d="M0 -124L-8 -111H-3L-11 -101H11L3 -111H8Z" fill="#e6c17e" stroke="#f3dfaa" strokeWidth="2" />
+      <circle cx="-24" cy="-44" r="7" fill="#b86d5e" stroke="#e4b7a1" strokeWidth="2" />
+      <circle cx="28" cy="-12" r="7" fill="#d9b36f" stroke="#f1dfae" strokeWidth="2" />
+      <circle cx="-42" cy="31" r="7" fill="#a9c2c0" stroke="#e0e9df" strokeWidth="2" />
+      <circle cx="42" cy="51" r="7" fill="#b86d5e" stroke="#e4b7a1" strokeWidth="2" />
+      <path d="M-42 -43Q-16 -57 0 -87Q18 -55 42 -43" fill="none" stroke="#eef0e5" strokeOpacity=".8" strokeWidth="5" strokeLinecap="round" />
+    </g>
+  );
+}
+
 function Ground({ snow }: { snow: string }) {
   return (
     <g className="activity-art-ground">
@@ -109,7 +125,7 @@ function Tracks({ id }: { id: string }) {
       <g className="activity-art-back">
         <Pine x={70} y={300} scale={1.42} fill={pine}/>
         <Pine x={225} y={275} scale={.88} fill={pine}/>
-        <Pine x={860} y={285} scale={1.38} fill={pine}/>
+        <ChristmasTree x={850} y={270} scale={.82} fill={pine}/>
         <Pine x={700} y={275} scale={.82} fill={pine}/>
         <Cabin x={704} y={112} scale={.49} wood={wood} glow={glow} blur={blur} shadow={shadow}/>
         <path d="M624 235Q705 211 782 235L797 255Q708 239 613 258Z" fill="#dfe7df" opacity=".8"/>
