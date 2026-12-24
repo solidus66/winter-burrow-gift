@@ -98,6 +98,7 @@ export default function ArrivalSection() {
       <section className="arrival-exterior" id="gift" ref={scene} aria-labelledby="arrival-title">
         <div className="arrival-exterior-backdrop" aria-hidden="true" />
         <div className="arrival-exterior-moon" aria-hidden="true" />
+        <div className="arrival-exterior-ground" aria-hidden="true"><span className="arrival-ground-trail" /></div>
         <div className="parallax-layer arrival-exterior-distant" ref={distant}><ForestLayers layer="distant" /></div>
         <div className="arrival-exterior-cabin cabin-scene" aria-hidden="true"><CabinIllustration className="cabin-illustration" /></div>
         <div className="arrival-exterior-foreground" ref={foreground}><ForestLayers layer="foreground" /></div>

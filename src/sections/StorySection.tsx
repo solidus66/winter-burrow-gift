@@ -54,6 +54,7 @@ export default function StorySection() {
       <div className="story-sticky">
         <div className="story-backdrop" aria-hidden="true" />
         <div className="parallax-layer" ref={distant}><ForestLayers layer="distant" className="story-forest story-forest--distant" /></div>
+        <div className="story-ground" aria-hidden="true" />
         <div className="story-path" aria-hidden="true" />
         <div className="story-footprints" aria-hidden="true">
           <i /><i /><i /><i /><i /><i /><i />
