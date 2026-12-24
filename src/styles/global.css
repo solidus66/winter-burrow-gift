@@ -3407,26 +3407,29 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 }
 
 
-/* Final scene corrections: anchor the fir to the lantern and keep the cabin above the snow banks. */
+/* Keep the fir at the right edge, behind the path and footprints. */
 .story-lantern-tree {
-  left: 45%;
+  z-index: 1;
+  left: 62%;
   right: auto;
-  width: min(50vw, 700px);
+  width: min(42vw, 580px);
 }
+.story-path { z-index: 2; }
+.story-footprints { z-index: 3; }
 @media (max-width: 700px) {
   .story-lantern-tree {
-    left: 39%;
+    left: 64%;
     right: auto;
-    width: 74vw;
+    width: 54vw;
     top: 0;
     height: 106%;
   }
 }
 @media (max-width: 420px) {
   .story-lantern-tree {
-    left: 36%;
+    left: 65%;
     right: auto;
-    width: 78vw;
+    width: 56vw;
   }
 }
 
