@@ -3407,29 +3407,59 @@ h2 { font-size: clamp(52px, 7vw, 88px); line-height: .9; }
 }
 
 
-/* Keep the fir at the right edge, behind the path and footprints. */
+/* Place the fir to the left of the lantern branch and keep the trail open. */
 .story-lantern-tree {
   z-index: 1;
-  left: 62%;
+  left: 1%;
   right: auto;
-  width: min(42vw, 580px);
+  top: -9%;
+  width: clamp(560px, 52vw, 980px);
+  height: 118%;
 }
-.story-path { z-index: 2; }
+.story-path {
+  z-index: 2;
+  left: 47%;
+  bottom: -28%;
+  width: 31%;
+  height: 94%;
+  transform: rotate(10deg);
+  background: linear-gradient(
+    180deg,
+    rgba(237, 241, 226, .52) 0%,
+    rgba(216, 228, 218, .38) 38%,
+    rgba(191, 211, 209, .2) 75%,
+    transparent 100%
+  );
+  filter: blur(3px);
+  box-shadow: 0 0 26px rgba(220, 228, 216, .16);
+}
 .story-footprints { z-index: 3; }
+.story-lantern-hanging { z-index: 4; }
+
 @media (max-width: 700px) {
   .story-lantern-tree {
-    left: 64%;
+    left: -16%;
     right: auto;
-    width: 54vw;
-    top: 0;
-    height: 106%;
+    top: 2%;
+    width: 78vw;
+    height: 103%;
+    opacity: .92;
+  }
+  .story-path {
+    left: 44%;
+    width: 42%;
+    bottom: -25%;
+    height: 88%;
   }
 }
 @media (max-width: 420px) {
   .story-lantern-tree {
-    left: 65%;
-    right: auto;
-    width: 56vw;
+    left: -22%;
+    width: 86vw;
+  }
+  .story-path {
+    left: 42%;
+    width: 46%;
   }
 }
 
