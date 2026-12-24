@@ -14,11 +14,34 @@ export default function HeroScene() {
   const cabin = useRef<HTMLDivElement>(null);
 
   const animateScene = useCallback((element: HTMLElement) => {
-    gsap.to(distant.current, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
-    gsap.to(middle.current, { yPercent: 17, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
-    gsap.to(foreground.current, { yPercent: 26, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
-    gsap.to(cabin.current, { yPercent: 11, scale: 1.035, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 } });
-    gsap.to(content.current, { y: -72, opacity: 0, ease: 'none', scrollTrigger: { trigger: element, start: 'top top', end: '58% top', scrub: 0.65 } });
+    gsap.to(distant.current, {
+      yPercent: 9,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 },
+    });
+    gsap.to(middle.current, {
+      yPercent: 17,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 },
+    });
+    gsap.to(foreground.current, {
+      yPercent: 26,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 },
+    });
+    gsap.to(cabin.current, {
+      yPercent: 11,
+      scale: 1.035,
+      transformOrigin: '50% 100%',
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top top', end: 'bottom top', scrub: 0.65 },
+    });
+    gsap.to(content.current, {
+      y: -72,
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top top', end: '58% top', scrub: 0.65 },
+    });
   }, []);
 
   useSceneMotion(scene, animateScene);
