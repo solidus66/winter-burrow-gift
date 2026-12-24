@@ -15,8 +15,16 @@ export default function ArrivalSection() {
   const [isGiftOpen, setIsGiftOpen] = useState(false);
 
   const animateScene = useCallback((element: HTMLElement) => {
-    gsap.to(distant.current, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-    gsap.to(foreground.current, { yPercent: 15, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    gsap.to(distant.current, {
+      yPercent: 7,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 },
+    });
+    gsap.to(foreground.current, {
+      yPercent: 15,
+      ease: 'none',
+      scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 1 },
+    });
   }, []);
 
   useSceneMotion(scene, animateScene);
