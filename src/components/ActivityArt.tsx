@@ -125,9 +125,11 @@ function Tracks({ id }: { id: string }) {
       <g className="activity-art-back">
         <Pine x={70} y={300} scale={1.42} fill={pine}/>
         <Pine x={225} y={275} scale={.88} fill={pine}/>
-        <ChristmasTree x={850} y={270} scale={.82} fill={pine}/>
         <Pine x={700} y={275} scale={.82} fill={pine}/>
         <Cabin x={704} y={112} scale={.49} wood={wood} glow={glow} blur={blur} shadow={shadow}/>
+        <g className="activity-art-christmas-tree">
+          <ChristmasTree x={846} y={270} scale={.9} fill={pine}/>
+        </g>
         <path d="M624 235Q705 211 782 235L797 255Q708 239 613 258Z" fill="#dfe7df" opacity=".8"/>
         <path d="M632 252Q704 236 787 254" fill="none" stroke="#f4f0e3" strokeWidth="5" strokeLinecap="round"/>
         <ellipse cx="704" cy="275" rx="80" ry="24" fill="#e8e8d9" opacity=".2"/>
