@@ -43,7 +43,7 @@ export default function EpilogueSection() {
       <div className="epilogue-snow epilogue-snow--front" aria-hidden="true" />
       <div className="epilogue-note" ref={note}>
         <div className="epilogue-kicker"><Sparkles size={15} /> Послание из мастерской</div>
-        <h2 id="epilogue-title">Это ещё<br /><em>не конец.</em></h2>
+        <h2 id="epilogue-title">Где-то за холмами<br /><em>ещё горит свет</em></h2>
         <div className="epilogue-letter">
           <p>Кажется, на этом наша история могла бы закончиться…</p>
           <p>Но в зимнем лесу не всё так просто.</p>
@@ -53,7 +53,6 @@ export default function EpilogueSection() {
         </div>
         <div className="epilogue-signature">Продолжение следует…</div>
       </div>
-      <div className="epilogue-caption">Где-то за холмами ещё горит свет</div>
     </section>
   );
 }
