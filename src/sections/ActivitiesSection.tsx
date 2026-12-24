@@ -3,8 +3,9 @@ import { ArrowDown, Footprints, Sparkles, Snowflake } from 'lucide-react';
 import ActivityArt from '../components/ActivityArt';
 
 const lights = [0, 1, 2, 3, 4];
-const tracks = [0, 1, 2];
-const correctTrack = 1;
+const tracks = [0, 1, 2, 3, 4];
+const correctTrack = 3;
+const trackNames = ['Левая тропинка', 'Тропа у ёлки', 'Средняя тропинка', 'Тропа к домику', 'Правая тропинка'];
 
 export default function ActivitiesSection() {
   const [foundLights, setFoundLights] = useState<number[]>([]);
@@ -57,17 +58,17 @@ export default function ActivitiesSection() {
             <p>Как думаешь, может, проследуем по ней?</p>
           </div>
           <div className="track-game">
-            <div className="chapter-game-heading"><span>Выбери дорожку к домику</span><strong>3 пути</strong></div>
+            <div className="chapter-game-heading"><span>Выбери дорожку к домику</span><strong>5 дорожек</strong></div>
             <div className="track-choices">
               {tracks.map((track) => (
                 <button key={track} type="button" className={'track-choice track-choice--' + track + (selectedTrack === track ? ' is-selected' : '') + (selectedTrack === track && track === correctTrack ? ' is-correct' : '')} onClick={() => chooseTrack(track)} disabled={selectedTrack === correctTrack} aria-pressed={selectedTrack === track}>
                   <span className="track-choice-number">0{track + 1}</span>
                   <Footprints size={26} strokeWidth={1.5} />
-                  <span>{['Левая тропинка', 'Средняя тропинка', 'Правая тропинка'][track]}</span>
+                  <span>{trackNames[track]}</span>
                 </button>
               ))}
             </div>
-            <p className="game-feedback" aria-live="polite">{selectedTrack === correctTrack ? 'Верно. Следы привели прямо к уютному домику.' : selectedTrack !== null ? 'Похоже, эта дорожка уводит в сторону. Попробуем другую?' : 'Три цепочки следов расходятся по поляне.'}</p>
+            <p className="game-feedback" aria-live="polite">{selectedTrack === correctTrack ? 'Верно. Следы привели прямо к уютному домику.' : selectedTrack !== null ? 'Похоже, эта дорожка уводит в сторону. Попробуем другую?' : 'Пять цепочек следов переплетаются на поляне. Только одна ведёт к домику.'}</p>
           </div>
           <a className="chapter-next" href="#wish">Пойти дальше <ArrowDown size={16} /></a>
           <a className="chapter-skip" href="#wish">Можно не разгадывать и идти дальше</a>
