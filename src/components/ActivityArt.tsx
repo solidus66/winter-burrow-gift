@@ -181,7 +181,7 @@ export default function ActivityArt({ scene }: Props) {
     wish: 'Уютная зимняя комната с камином и запиской',
   };
   return (
-    <svg className={`activity-art-svg activity-art-svg--${scene}`} viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label={labels[scene]}>
+    <svg className={`activity-art-svg activity-art-svg--${scene}`} viewBox="0 0 900 520" preserveAspectRatio={scene === 'tracks' ? 'none' : 'xMidYMid slice'} role="img" aria-label={labels[scene]}>
       <ArtDefs id={id}/>
       <rect width="900" height="520" fill={`url(#${id}-sky)`}/>
       {scene === 'lights' ? <Lights id={id}/> : scene === 'tracks' ? <Tracks id={id}/> : <Wish id={id}/>}
