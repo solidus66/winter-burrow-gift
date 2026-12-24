@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, Gift, Sparkles, X } from 'lucide-react';
+import { ArrowDown, Gift, Sparkles, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ForestLayers from '../components/ForestLayers';
@@ -38,18 +38,21 @@ export default function ArrivalSection() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeButton.current?.focus();
-
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsGiftOpen(false);
     };
     document.addEventListener('keydown', handleKeyDown);
-
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
   }, [isGiftOpen]);
+
+  const continueJourney = () => {
+    setIsGiftOpen(false);
+    window.setTimeout(() => document.getElementById('steam-guide')?.scrollIntoView({ behavior: 'smooth' }), 80);
+  };
 
   const giftModal = isGiftOpen ? createPortal(
     <div className="gift-modal" role="presentation">
@@ -58,13 +61,10 @@ export default function ArrivalSection() {
         <button className="gift-modal-close" ref={closeButton} type="button" onClick={() => setIsGiftOpen(false)} aria-label="Закрыть окно">
           <X size={20} />
         </button>
-
         <div className="gift-modal-scene" aria-hidden="true">
           <div className="gift-modal-aura" />
           <div className="gift-modal-rays" />
-          <div className="gift-modal-sparks">
-            <i /><i /><i /><i /><i /><i /><i /><i />
-          </div>
+          <div className="gift-modal-sparks"><i /><i /><i /><i /><i /><i /><i /><i /></div>
           <div className="gift-modal-box">
             <div className="gift-modal-box-inside" />
             <div className="gift-modal-box-front">
@@ -79,11 +79,10 @@ export default function ArrivalSection() {
           </div>
           <span className="gift-modal-floor-light" />
         </div>
-
         <div className="gift-modal-content">
           <div className="gift-modal-kicker"><Sparkles size={14} /> Для тебя</div>
           <h2 id="gift-modal-title">Твоё маленькое<br /><em>зимнее приключение.</em></h2>
-          <p>Внутри домика тебя ждёт история о маленькой мышке, большом зимнем лесу и самом уютном месте на свете.</p>
+          <p>Твоё маленькое зимнее приключение уже ждёт тебя. Маленький домик среди заснеженного леса, уютные вечера и история, в которую теперь можно отправиться самой.</p>
           <div className="gift-modal-game">
             <div className="gift-modal-game-mark"><Gift size={19} /></div>
             <div>
@@ -92,10 +91,9 @@ export default function ArrivalSection() {
               <small>И дополнение к нему</small>
             </div>
           </div>
-          <a className="gift-modal-steam" href="https://store.steampowered.com/about/" target="_blank" rel="noreferrer">
-            Установить Steam <ArrowUpRight size={16} />
-          </a>
-          <p className="gift-modal-note">Данные для входа спрятаны на открытке. А это ещё не последний сюрприз.</p>
+          <button className="gift-modal-continue" type="button" onClick={continueJourney}>
+            Продолжить путешествие <ArrowDown size={16} />
+          </button>
         </div>
       </section>
     </div>,
@@ -124,7 +122,6 @@ export default function ArrivalSection() {
           <div className="arrival-snow-path" aria-hidden="true" />
           <div className="parallax-layer arrival-forest-foreground" ref={foreground}><ForestLayers layer="foreground" /></div>
           <div className="snowfall snowfall--near" aria-hidden="true" />
-
           <div className="arrival-copy" ref={copy}>
             <div className="arrival-kicker"><Sparkles size={14} /> Конец тропинки</div>
             <h2 id="arrival-title">Ты дошла<br /><em>до дома.</em></h2>
@@ -133,7 +130,6 @@ export default function ArrivalSection() {
               Открыть подарок <Gift size={17} />
             </button>
           </div>
-
           <div className="arrival-gift-art" aria-hidden="true">
             <div className="arrival-gift-halo" />
             <div className="arrival-gift-box">
@@ -146,7 +142,6 @@ export default function ArrivalSection() {
             <span className="arrival-gift-snow arrival-gift-snow--one" />
             <span className="arrival-gift-snow arrival-gift-snow--two" />
           </div>
-          <div className="arrival-footnote">Но это ещё не конец истории. Один маленький сюрприз пока в пути.</div>
           <div className="arrival-caption">Там, где всегда ждут</div>
         </div>
       </section>
